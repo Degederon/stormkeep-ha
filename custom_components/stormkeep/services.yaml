@@ -1,0 +1,15 @@
+test:
+  fields:
+    kind:
+      required: false
+      default: tornado_warning
+      selector:
+        select:
+          translation_key: test_kind
+          options:
+            - tornado_warning
+            - nearby
+            - watch
+            - rotation
+            - all_clear
+silence:

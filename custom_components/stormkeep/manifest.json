@@ -1,0 +1,15 @@
+{
+  "domain": "stormkeep",
+  "name": "Stormkeep",
+  "after_dependencies": ["mobile_app", "tts", "media_player", "light"],
+  "codeowners": ["@Degederon"],
+  "config_flow": true,
+  "dependencies": ["http", "frontend"],
+  "documentation": "https://github.com/Degederon/stormkeep-ha",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Degederon/stormkeep-ha/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.0.0"
+}

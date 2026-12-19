@@ -1,0 +1,174 @@
+{
+  "title": "Stormkeep",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Stormkeep",
+        "description": "Stormkeep watches National Weather Service warnings and live radar for your home in Home Assistant ({lat}, {lon}).\n\n**Safety notice:** Stormkeep is not an official warning service and is not made or endorsed by the National Weather Service. Alerts can be late or missed if the internet, a data source or a device fails. Always keep a second way to get warnings, such as a NOAA Weather Radio or the emergency alerts on your phone.",
+        "data": {
+          "radius": "Warning distance",
+          "rotation": "Radar rotation heads-ups",
+          "rotation_radius": "Rotation heads-up distance"
+        },
+        "data_description": {
+          "radius": "Warnings this close to home (or storms heading here within the hour) count as nearby.",
+          "rotation": "Speak up when radar sees a rotating storm near home, often before a warning is issued.",
+          "rotation_radius": "How far from home to watch for rotation."
+        }
+      },
+      "alarms": {
+        "title": "How should the house be warned?",
+        "description": "Pick where alerts go. You can change all of this later under Configure.",
+        "data": {
+          "speakers": "Speakers",
+          "tts_entity": "Voice (text-to-speech)",
+          "sound": "Alarm sound before a tornado warning",
+          "volume": "Speaker volume for alarms",
+          "phones": "Phones for alerts",
+          "lights": "Lights to flash red for a tornado warning",
+          "flash_seconds": "How long the lights flash",
+          "repeat_minutes": "Repeat the tornado alarm every (minutes, 0 = never)",
+          "speak_watches": "Also announce watches on the speakers",
+          "open_dashboard": "Open this dashboard when a phone alert is tapped (optional)"
+        },
+        "data_description": {
+          "speakers": "Where warnings are heard. The alarm sound plays first, then the warning is read aloud.",
+          "tts_entity": "Leave empty to use your first text-to-speech service.",
+          "sound": "Plays before the spoken tornado warning. Other alerts use a short chime.",
+          "volume": "Speakers are set to this volume for the alarm, then put back about 90 seconds later.",
+          "phones": "Tornado warnings for your home are critical alerts: they sound even on silent and Do Not Disturb. Other warnings are marked urgent.",
+          "lights": "During a tornado warning for your home these flash red, then stay red until you press Silence or the warning ends. Then they go back to how they were.",
+          "repeat_minutes": "While a tornado warning covers your home and nobody has pressed Silence. At most 6 times.",
+          "open_dashboard": "For example /dashboard-test/home"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Stormkeep is already set up. To change it, open it and choose Configure.",
+      "no_home": "Set your home location first: Settings > System > General > Location."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Stormkeep settings",
+        "data": {
+          "radius": "Warning distance",
+          "rotation": "Radar rotation heads-ups",
+          "rotation_radius": "Rotation heads-up distance",
+          "speakers": "Speakers",
+          "tts_entity": "Voice (text-to-speech)",
+          "sound": "Alarm sound before a tornado warning",
+          "volume": "Speaker volume for alarms",
+          "phones": "Phones for alerts",
+          "lights": "Lights to flash red for a tornado warning",
+          "flash_seconds": "How long the lights flash",
+          "repeat_minutes": "Repeat the tornado alarm every (minutes, 0 = never)",
+          "speak_watches": "Also announce watches on the speakers",
+          "open_dashboard": "Open this dashboard when a phone alert is tapped (optional)"
+        },
+        "data_description": {
+          "radius": "Warnings this close to home (or storms heading here within the hour) count as nearby.",
+          "rotation": "Speak up when radar sees a rotating storm near home, often before a warning is issued.",
+          "rotation_radius": "How far from home to watch for rotation.",
+          "speakers": "Where warnings are heard. The alarm sound plays first, then the warning is read aloud.",
+          "tts_entity": "Leave empty to use your first text-to-speech service.",
+          "sound": "Plays before the spoken tornado warning. Other alerts use a short chime.",
+          "volume": "Speakers are set to this volume for the alarm, then put back about 90 seconds later.",
+          "phones": "Tornado warnings for your home are critical alerts: they sound even on silent and Do Not Disturb. Other warnings are marked urgent.",
+          "lights": "During a tornado warning for your home these flash red, then stay red until you press Silence or the warning ends. Then they go back to how they were.",
+          "repeat_minutes": "While a tornado warning covers your home and nobody has pressed Silence. At most 6 times.",
+          "open_dashboard": "For example /dashboard-test/home"
+        }
+      }
+    }
+  },
+  "selector": {
+    "sound": {
+      "options": {
+        "siren": "Tornado siren",
+        "eas": "Emergency Alert System tone",
+        "none": "No sound, voice only"
+      }
+    },
+    "test_kind": {
+      "options": {
+        "tornado_warning": "Tornado warning for home",
+        "nearby": "Tornado warning nearby",
+        "watch": "Tornado watch",
+        "rotation": "Radar rotation heads-up",
+        "all_clear": "All clear"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "all_clear": "All clear",
+          "watch": "Watch",
+          "nearby": "Storm nearby",
+          "warning": "Warning",
+          "tornado_warning": "Tornado warning",
+          "tornado_emergency": "Tornado emergency"
+        }
+      },
+      "active_alerts": {
+        "name": "Active alerts"
+      },
+      "storm_arrival": {
+        "name": "Storm arrival"
+      },
+      "nearest_rotation": {
+        "name": "Nearest radar rotation"
+      }
+    },
+    "binary_sensor": {
+      "tornado_warning": {
+        "name": "Tornado warning"
+      },
+      "warning_at_home": {
+        "name": "Warning at home"
+      },
+      "storm_nearby": {
+        "name": "Storm nearby"
+      },
+      "tornado_watch": {
+        "name": "Tornado watch"
+      },
+      "weather_data": {
+        "name": "Weather data"
+      }
+    },
+    "button": {
+      "silence": {
+        "name": "Silence"
+      },
+      "test_alarm": {
+        "name": "Test tornado alarm"
+      }
+    },
+    "switch": {
+      "alarms": {
+        "name": "Alarms"
+      }
+    }
+  },
+  "services": {
+    "test": {
+      "name": "Test",
+      "description": "Runs a pretend alert through the speakers, phones and lights. Everything says TEST.",
+      "fields": {
+        "kind": {
+          "name": "What to test",
+          "description": "Which alert to pretend."
+        }
+      }
+    },
+    "silence": {
+      "name": "Silence",
+      "description": "Stops the alarm sound and puts the lights back. A new or worse warning still sounds."
+    }
+  }
+}
