@@ -1,7 +1,7 @@
 name: Stormkeep
 version: "1.0.0"
 slug: stormkeep
-description: The full Stormkeep storm map in your sidebar, with the radar loop, storm forecast paths, map key and voice alerts.
+description: The full Stormkeep severe weather map in your sidebar, with every warning and watch, the radar loop, storm forecast paths, map key and voice alerts.
 url: https://github.com/Degederon/stormkeep-ha
 arch:
   - aarch64

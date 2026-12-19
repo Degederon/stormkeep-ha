@@ -4,7 +4,7 @@
 
 # Stormkeep
 
-**Tornado and severe storm alarm for your whole house.**
+**Severe weather and emergency alarm for your whole house: tornadoes, hurricanes, floods, storms and more.**
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.11%2B-41BDF5.svg?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
@@ -14,7 +14,12 @@
 
 </div>
 
-Stormkeep watches National Weather Service warnings and live radar for your home. When a tornado is headed your way, it sounds a siren on your speakers, reads the warning aloud, sends critical alerts to your phones that ring even on silent, and flashes your lights red.
+Stormkeep watches every National Weather Service warning and watch for your home, plus live radar, and makes sure the whole house hears about it. It covers tornadoes, severe thunderstorms, hurricanes and tropical storms, storm surge, flash floods and floods, winter storms, extreme wind, and emergency alerts such as evacuations, shelter in place and hazardous materials.
+
+How loud it gets depends on how dangerous the alert is:
+- **Tornado or extreme wind warning for your home:** a siren on your speakers, the warning read aloud, critical alerts to your phones that ring even on silent, and your lights flash red.
+- **Any other warning for your home:** a chime, the warning read aloud, and urgent phone alerts.
+- **Watches and storms nearby:** a phone notice, with how far away the storm is and when it could reach you.
 
 It matches the look of [HouseCall](https://github.com/Degederon/HouseCall), [Glass Message Board](https://github.com/Degederon/GlassMessageBoard) and [Grand Marquee](https://github.com/Degederon/grand-marquee).
 
@@ -24,10 +29,10 @@ It matches the look of [HouseCall](https://github.com/Degederon/HouseCall), [Gla
 
 | | |
 |---|---|
-| 🌪️ **Tornado warning for home** | Siren, then the warning read aloud on your speakers. Critical phone alerts. Lights flash red, then stay red until you press **Silence** or the warning ends. |
-| ⚠️ **Other warnings for home** | Severe thunderstorm, flash flood, hurricane and more: a chime and the warning read aloud, plus urgent phone alerts. |
+| 🌪️ **Tornado or extreme wind warning for home** | Siren, then the warning read aloud on your speakers. Critical phone alerts. Lights flash red, then stay red until you press **Silence** or the warning ends. |
+| ⚠️ **Every other warning for home** | Severe thunderstorm, hurricane, tropical storm, storm surge, flash flood, flood, blizzard, ice storm, snow squall, dust storm, fire, tsunami, and emergency alerts like evacuation, shelter in place and hazardous materials: a chime and the warning read aloud, plus urgent phone alerts. |
 | 📍 **Storms nearby** | A tornado or severe storm warning within your warning distance, or heading your way within the hour, with *when it could reach you*. |
-| 👁️ **Watches** | Tornado and severe thunderstorm watches: a phone notice, and spoken if you want. |
+| 👁️ **Watches** | Tornado, severe thunderstorm, hurricane, tropical storm, storm surge and flood watches: a phone notice, and spoken if you want. |
 | 🌀 **Radar rotation** | A heads-up when radar sees a rotating storm near home, often before a warning is issued. |
 | ✅ **All clear** | Spoken and sent to phones when the warning for your home ends. Your lights go back to how they were. |
 | 🗺️ **Map card** | Live radar loop, warning areas and your home, in the glass style. |

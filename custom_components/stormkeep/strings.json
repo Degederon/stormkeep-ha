@@ -4,7 +4,7 @@
     "step": {
       "user": {
         "title": "Stormkeep",
-        "description": "Stormkeep watches National Weather Service warnings and live radar for your home in Home Assistant ({lat}, {lon}).\n\n**Safety notice:** Stormkeep is not an official warning service and is not made or endorsed by the National Weather Service. Alerts can be late or missed if the internet, a data source or a device fails. Always keep a second way to get warnings, such as a NOAA Weather Radio or the emergency alerts on your phone.",
+        "description": "Stormkeep watches every National Weather Service warning and watch for your home in Home Assistant ({lat}, {lon}): tornadoes, severe storms, hurricanes, floods, winter storms and emergency alerts, plus live radar for storms nearby.\n\n**Safety notice:** Stormkeep is not an official warning service and is not made or endorsed by the National Weather Service. Alerts can be late or missed if the internet, a data source or a device fails. Always keep a second way to get warnings, such as a NOAA Weather Radio or the emergency alerts on your phone.",
         "data": {
           "radius": "Warning distance",
           "rotation": "Radar rotation heads-ups",
