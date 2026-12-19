@@ -12,7 +12,7 @@
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.11%2B-41BDF5.svg?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
 [![Version](https://img.shields.io/badge/version-1.0.0-6E56CF.svg)](CHANGELOG.md)
 [![Languages](https://img.shields.io/badge/languages-Python%20%7C%20JavaScript-2EA043.svg)](#)
-[![License](https://img.shields.io/badge/License-Free%20for%20personal%20use-yellow.svg)](LICENSE)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 </div>
 
@@ -116,6 +116,8 @@ Every warned storm comes with the direction and speed it's moving. Stormkeep use
 
 ## The sidebar app
 
+*Installed separately from [Degederon/stormkeep-ha-app](https://github.com/Degederon/stormkeep-ha-app).*
+
 The full Stormkeep map, right in the Home Assistant sidebar:
 - every active warning in the country, with a radar loop;
 - **forecast paths** showing where each storm is heading, **when it's closest to you**, and when it clears;
@@ -139,6 +141,10 @@ Your home is already set from Home Assistant.
 
 ### 1. The integration (alarms, sensors and the map card)
 
+[![Open Stormkeep in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Degederon&repository=stormkeep-ha&category=integration)
+
+Click the button to open Stormkeep in your HACS and skip to step 4, or:
+
 1. In Home Assistant, open **HACS**.
 2. Click the **⋮** menu in the top right, then **Custom repositories**.
 3. In **Repository**, paste `https://github.com/Degederon/stormkeep-ha`. In **Type**, choose **Integration**. Click **Add**.
@@ -159,12 +165,11 @@ Your home is already set from Home Assistant.
 
 ### 3. The sidebar app (optional, Home Assistant OS)
 
-1. Go to **Settings** > **Add-ons** > **Add-on Store**.
-2. Click the **⋮** menu in the top right, then **Repositories**.
-3. Paste `https://github.com/Degederon/stormkeep-ha` and click **Add**, then **Close**.
-4. Find **Stormkeep** in the store, click it, then **Install**.
-5. Turn on **Show in sidebar**, then click **Start**.
-6. Click **Stormkeep** in the sidebar. Accept the safety notice; your home is already set.
+The full Stormkeep map in your sidebar lives in its own repository: **[Degederon/stormkeep-ha-app](https://github.com/Degederon/stormkeep-ha-app)**.
+
+[![Add the sidebar app to my Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FDegederon%2Fstormkeep-ha-app)
+
+Click the button, or go to **Settings** > **Add-ons** > **Add-on Store** > **⋮** > **Repositories**, paste `https://github.com/Degederon/stormkeep-ha-app`, and click **Add**. Then install **Stormkeep**, turn on **Show in sidebar** and click **Start**.
 
 ### 4. A test dashboard (optional)
 
@@ -286,4 +291,6 @@ Stormkeep has no accounts, ads or tracking. Your home location stays in Home Ass
 
 ## License
 
-Free for personal use, [all rights reserved](LICENSE) © 2026 Jay Appell (Degederon)
+[MIT](LICENSE) © 2026 Jay Appell (Degederon). The sidebar app is in [its own repository](https://github.com/Degederon/stormkeep-ha-app) with its own license.
+
+Stormkeep is provided as is, without warranty. It is not an official warning service; see the safety notice at the top.
