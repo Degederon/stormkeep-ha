@@ -1,0 +1,162 @@
+# Stormkeep test dashboard
+# Paste this into a new dashboard: Edit dashboard > three dots > Raw configuration editor.
+# Every test is marked TEST on the speakers and phones.
+title: Stormkeep test
+views:
+  - title: Stormkeep test
+    path: stormkeep-test
+    icon: mdi:weather-tornado
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Live map
+            icon: mdi:radar
+          - type: custom:stormkeep-card
+            map_style: esri
+            grid_options:
+              columns: full
+      - type: grid
+        cards:
+          - type: heading
+            heading: Right now
+            icon: mdi:weather-lightning-rainy
+          - type: tile
+            entity: sensor.stormkeep_status
+            name: Status
+            grid_options:
+              columns: full
+          - type: tile
+            entity: sensor.stormkeep_active_alerts
+            name: Active alerts
+          - type: tile
+            entity: sensor.stormkeep_storm_arrival
+            name: Storm arrival
+          - type: tile
+            entity: sensor.stormkeep_nearest_radar_rotation
+            name: Nearest rotation
+          - type: tile
+            entity: binary_sensor.stormkeep_weather_data
+            name: Weather data
+          - type: tile
+            entity: switch.stormkeep_alarms
+            name: Alarms
+            grid_options:
+              columns: full
+          - type: markdown
+            content: >-
+              **Last message**
+
+              {{ state_attr('sensor.stormkeep_status', 'last_message') or 'Nothing yet. Press a test button.' }}
+          - type: heading
+            heading: Alert sensors
+            heading_style: subtitle
+          - type: tile
+            entity: binary_sensor.stormkeep_tornado_warning
+            name: Tornado warning
+          - type: tile
+            entity: binary_sensor.stormkeep_warning_at_home
+            name: Warning at home
+          - type: tile
+            entity: binary_sensor.stormkeep_storm_nearby
+            name: Storm nearby
+          - type: tile
+            entity: binary_sensor.stormkeep_tornado_watch
+            name: Tornado watch
+      - type: grid
+        cards:
+          - type: heading
+            heading: Test the alarms
+            icon: mdi:alarm-light
+          - type: button
+            name: Tornado warning
+            icon: mdi:weather-tornado
+            tap_action:
+              action: perform-action
+              perform_action: stormkeep.test
+              data:
+                kind: tornado_warning
+              confirmation:
+                text: Siren on the speakers, critical alerts on the phones and flashing lights. Run the test?
+          - type: button
+            name: Storm nearby
+            icon: mdi:map-marker-radius
+            tap_action:
+              action: perform-action
+              perform_action: stormkeep.test
+              data:
+                kind: nearby
+          - type: button
+            name: Hurricane warning
+            icon: mdi:weather-hurricane
+            tap_action:
+              action: perform-action
+              perform_action: stormkeep.test
+              data:
+                kind: hurricane_warning
+          - type: button
+            name: Flash flood warning
+            icon: mdi:home-flood
+            tap_action:
+              action: perform-action
+              perform_action: stormkeep.test
+              data:
+                kind: flash_flood_warning
+          - type: button
+            name: Evacuation order
+            icon: mdi:exit-run
+            tap_action:
+              action: perform-action
+              perform_action: stormkeep.test
+              data:
+                kind: evacuation
+          - type: button
+            name: Tornado watch
+            icon: mdi:eye-outline
+            tap_action:
+              action: perform-action
+              perform_action: stormkeep.test
+              data:
+                kind: watch
+          - type: button
+            name: Radar rotation
+            icon: mdi:rotate-3d-variant
+            tap_action:
+              action: perform-action
+              perform_action: stormkeep.test
+              data:
+                kind: rotation
+          - type: button
+            name: All clear
+            icon: mdi:check-circle-outline
+            tap_action:
+              action: perform-action
+              perform_action: stormkeep.test
+              data:
+                kind: all_clear
+          - type: button
+            entity: button.stormkeep_silence
+            name: SILENCE
+            icon: mdi:volume-off
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: stormkeep.silence
+            grid_options:
+              columns: full
+          - type: heading
+            heading: What happened
+            heading_style: subtitle
+          - type: logbook
+            hours_to_show: 6
+            target:
+              entity_id:
+                - sensor.stormkeep_status
+                - switch.stormkeep_alarms
+                - binary_sensor.stormkeep_tornado_warning
+                - binary_sensor.stormkeep_warning_at_home
+                - binary_sensor.stormkeep_storm_nearby
+                - binary_sensor.stormkeep_tornado_watch
+                - button.stormkeep_silence

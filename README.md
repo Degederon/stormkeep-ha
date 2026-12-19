@@ -166,6 +166,14 @@ Your home is already set from Home Assistant.
 5. Turn on **Show in sidebar**, then click **Start**.
 6. Click **Stormkeep** in the sidebar. Accept the safety notice; your home is already set.
 
+### 4. A test dashboard (optional)
+
+[docs/test-dashboard.yaml](docs/test-dashboard.yaml) is a ready-made dashboard with the map, every Stormkeep sensor, and a test button for each kind of alert: tornado, storm nearby, hurricane, flash flood, evacuation, watch, radar rotation and all clear, plus a big **Silence** button.
+
+1. Go to **Settings** > **Dashboards** > **Add dashboard** > **New dashboard from scratch**. Name it **Stormkeep test** and click **Create**.
+2. Open the new dashboard, click the **pencil** in the top right, then the **⋮** menu > **Raw configuration editor**.
+3. Delete everything there, paste in the whole file, and click **Save**, then **Done**.
+
 ## Settings
 
 Open **Settings** > **Devices & services** > **Stormkeep** > **Configure** to change any of these:
@@ -260,7 +268,7 @@ automation:
           message: The storm is about 10 minutes from reaching our area.
 ```
 
-Actions: `stormkeep.test` (with `kind`: `tornado_warning`, `nearby`, `watch`, `rotation` or `all_clear`) and `stormkeep.silence`.
+Actions: `stormkeep.test` (with `kind`: `tornado_warning`, `nearby`, `hurricane_warning`, `flash_flood_warning`, `evacuation`, `watch`, `rotation` or `all_clear`) and `stormkeep.silence`.
 
 ## Comments and feedback
 

@@ -242,6 +242,10 @@ class Alarm:
                        "storm_distance_mi": 18, "storm_direction": "west-southwest", "moving": "moving east-northeast at 40 mph",
                        "arrival": (now + timedelta(minutes=20)).isoformat()},
             "watch": {**base, "event": "Tornado Watch", "level": STATUS_WATCH, "headline": "Test tornado watch"},
+            "hurricane_warning": {**base, "event": "Hurricane Warning", "level": STATUS_WARNING, "headline": "Test hurricane warning",
+                                  "expires": (now + timedelta(hours=24)).isoformat()},
+            "flash_flood_warning": {**base, "event": "Flash Flood Warning", "level": STATUS_WARNING, "headline": "Test flash flood warning"},
+            "evacuation": {**base, "event": "Evacuation Immediate", "level": STATUS_WARNING, "headline": "Test evacuation order"},
         }[kind]
         await self.async_announce(a, test=True)
         if kind == "tornado_warning" and self.opts[CONF_LIGHTS]:

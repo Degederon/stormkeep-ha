@@ -95,6 +95,9 @@
       "options": {
         "tornado_warning": "Tornado warning for home",
         "nearby": "Tornado warning nearby",
+        "hurricane_warning": "Hurricane warning for home",
+        "flash_flood_warning": "Flash flood warning for home",
+        "evacuation": "Evacuation order for home",
         "watch": "Tornado watch",
         "rotation": "Radar rotation heads-up",
         "all_clear": "All clear"

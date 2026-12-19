@@ -21,7 +21,7 @@ from .coordinator import StormkeepCoordinator
 
 PLATFORMS = [Platform.SENSOR, Platform.BINARY_SENSOR, Platform.BUTTON, Platform.SWITCH]
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
-TEST_KINDS = ["tornado_warning", "nearby", "watch", "rotation", "all_clear"]
+TEST_KINDS = ["tornado_warning", "nearby", "hurricane_warning", "flash_flood_warning", "evacuation", "watch", "rotation", "all_clear"]
 
 
 async def _register_frontend(hass: HomeAssistant) -> None:

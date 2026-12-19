@@ -9,6 +9,9 @@ test:
           options:
             - tornado_warning
             - nearby
+            - hurricane_warning
+            - flash_flood_warning
+            - evacuation
             - watch
             - rotation
             - all_clear
