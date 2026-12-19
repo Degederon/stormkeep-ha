@@ -116,7 +116,7 @@ Every warned storm comes with the direction and speed it's moving. Stormkeep use
 
 ## The sidebar app
 
-*Installed separately from [Degederon/stormkeep-ha-app](https://github.com/Degederon/stormkeep-ha-app).*
+*Installed from the Add-on Store; see [Install](#3-the-sidebar-app-optional-home-assistant-os).*
 
 The full Stormkeep map, right in the Home Assistant sidebar:
 - every active warning in the country, with a radar loop;
@@ -165,11 +165,9 @@ Click the button to open Stormkeep in your HACS and skip to step 4, or:
 
 ### 3. The sidebar app (optional, Home Assistant OS)
 
-The full Stormkeep map in your sidebar lives in its own repository: **[Degederon/stormkeep-ha-app](https://github.com/Degederon/stormkeep-ha-app)**.
+[![Add the sidebar app to my Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FDegederon%2Fstormkeep-ha)
 
-[![Add the sidebar app to my Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FDegederon%2Fstormkeep-ha-app)
-
-Click the button, or go to **Settings** > **Add-ons** > **Add-on Store** > **⋮** > **Repositories**, paste `https://github.com/Degederon/stormkeep-ha-app`, and click **Add**. Then install **Stormkeep**, turn on **Show in sidebar** and click **Start**.
+Click the button, or go to **Settings** > **Add-ons** > **Add-on Store** > **⋮** > **Repositories**, paste `https://github.com/Degederon/stormkeep-ha` (this same repository), and click **Add**. Then install **Stormkeep**, turn on **Show in sidebar** and click **Start**.
 
 ### 4. A test dashboard (optional)
 
@@ -291,6 +289,8 @@ Stormkeep has no accounts, ads or tracking. Your home location stays in Home Ass
 
 ## License
 
-[MIT](LICENSE) © 2026 Jay Appell (Degederon). The sidebar app is in [its own repository](https://github.com/Degederon/stormkeep-ha-app) with its own license.
+The integration and map card are [MIT](LICENSE) © 2026 Jay Appell (Degederon).
+
+The sidebar app (the `stormkeep_app` folder) has [its own license](stormkeep_app/LICENSE): free for personal use, but it may not be sold, redistributed or used in another product. It contains the same map as the Stormkeep app for Windows.
 
 Stormkeep is provided as is, without warranty. It is not an official warning service; see the safety notice at the top.

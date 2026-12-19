@@ -7,5 +7,5 @@
 - **Safety advice for every kind of alert:** hurricane, tropical storm, storm surge, flood, winter storm, fire, tsunami, evacuation, shelter in place and more each come with what to do. Times on another day say so ("until tomorrow at 11:47 AM").
 - **Sensors and events** for your own automations, plus Silence, Test and an Alarms switch.
 - **Map card** in the glass style: names the alert ("Hurricane warning", "Flash flood warning"), live radar loop, warning areas in the Weather Service's colors, home and rotation, with Esri or USGS maps.
-- **Sidebar app:** the full Stormkeep map in the Home Assistant sidebar, installed from [stormkeep-ha-app](https://github.com/Degederon/stormkeep-ha-app).
-- **License:** MIT.
+- **Sidebar app:** the full Stormkeep map in the Home Assistant sidebar.
+- **License:** MIT for the integration and card; the sidebar app keeps its own personal-use license.

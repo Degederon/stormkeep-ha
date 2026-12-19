@@ -1,0 +1,27 @@
+Stormkeep sidebar app for Home Assistant
+Copyright (c) 2026 Jay Appell (Degederon). All rights reserved.
+
+This license covers everything in the stormkeep_app folder. It replaces the MIT license at the top
+of this repository for this folder only; the rest of the repository is MIT.
+
+You may download, install and use the Stormkeep sidebar app free of charge, for personal,
+non-commercial use in your own home.
+
+You may not sell, rent, sublicense or redistribute Stormkeep or any modified version of it, or
+include any part of it in another product or service, without written permission from the author.
+
+Third-party parts keep their own licenses: Leaflet (BSD 2-Clause, see
+stormkeep_app/rootfs/var/www/stormkeep/leaflet/LICENSE). Weather data comes from the U.S. National
+Weather Service (public domain) and Iowa Environmental Mesonet, Iowa State University. Maps come
+from Esri and the U.S. Geological Survey; address and place names from the U.S. Census Bureau.
+
+SAFETY NOTICE: Stormkeep is not an official warning service and is not made or endorsed by the
+National Weather Service. Alerts can be late or missed if the internet, a data source, a device or
+Home Assistant fails, and storm paths and arrival times are estimates. Always keep a second way to
+get warnings, such as a NOAA Weather Radio or the emergency alerts on your phone.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY INJURY OR LOSS FROM A MISSED, LATE OR WRONG ALERT, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR ITS USE.
