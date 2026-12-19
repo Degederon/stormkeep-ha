@@ -6,6 +6,8 @@
 
 **Severe weather and emergency alarm for your whole house: tornadoes, hurricanes, floods, storms and more.**
 
+*Created by Degederon as a concept weather application. Be sure to post your [comments and feedback](https://github.com/Degederon/stormkeep-ha/issues)!*
+
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.11%2B-41BDF5.svg?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
 [![Version](https://img.shields.io/badge/version-1.0.0-6E56CF.svg)](CHANGELOG.md)
@@ -259,6 +261,16 @@ automation:
 ```
 
 Actions: `stormkeep.test` (with `kind`: `tornado_warning`, `nearby`, `watch`, `rotation` or `all_clear`) and `stormkeep.silence`.
+
+## Comments and feedback
+
+Stormkeep was created by Degederon as a concept weather application, and your comments shape where it goes next. Tell me what works, what doesn't, and what you'd like to see:
+
+1. Open [Issues](https://github.com/Degederon/stormkeep-ha/issues) on this page.
+2. Click **New issue**.
+3. Give it a short title, describe your idea or what happened, and click **Create**.
+
+Screenshots and your Home Assistant version help a lot when something isn't working.
 
 ## Privacy
 
