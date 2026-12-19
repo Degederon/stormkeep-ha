@@ -96,6 +96,22 @@ Every warning comes with the Weather Service's safety advice for that kind of da
 </tr>
 </table>
 
+## Estimated arrival times
+
+Every warned storm comes with the direction and speed it's moving. Stormkeep uses that to work out **when the storm reaches your area, when it's closest to your home and how close it comes, and when it has passed**. It updates the times every minute as the Weather Service updates the warning.
+
+<div align="center"><img src="https://raw.githubusercontent.com/Degederon/stormkeep-ha/main/docs/images/arrival-timeline.png" alt="Estimated arrival timeline: warning issued, storm enters your area, closest to home, clears your area" width="100%"></div>
+
+**Where you'll see the times:**
+- **Spoken and on your phones:** *"It could reach your area around 2:03 PM."* For a storm that isn't over your home yet: *"The storm is 15 miles west, moving east at 35 miles per hour."*
+- **On the map card:** **Storm may reach home 2:03 PM**, right under the alert.
+- **As a sensor:** `sensor.stormkeep_storm_arrival` holds the arrival time, so automations can count down to it.
+- **In the sidebar app:** forecast paths for every warned storm. Drag the timeline to see where each storm will be, minute by minute. The red part of the slider is the stretch when the storm is within your warning distance.
+
+<div align="center"><img src="https://raw.githubusercontent.com/Degederon/stormkeep-ha/main/docs/images/forecast-path.gif" alt="The forecast timeline in the sidebar app moving the storm toward home minute by minute" width="720"><br><sub>The sidebar app's forecast timeline moving a tornado-warned storm past home. <b>CLOSEST</b> marks when and how near each storm passes, and <b>CLEARS</b> marks when it's gone.</sub></div>
+
+> Arrival times are estimates. Storms can turn, speed up or slow down, so take shelter as soon as a warning covers your home, not when the countdown gets close.
+
 ## The sidebar app
 
 The full Stormkeep map, right in the Home Assistant sidebar:
@@ -181,7 +197,7 @@ Open **Settings** > **Devices & services** > **Stormkeep** > **Configure** to ch
 | `binary_sensor.stormkeep_warning_at_home` | On during any warning for your home: hurricane, flood, evacuation and all the rest |
 | `binary_sensor.stormkeep_storm_nearby` | On when a warned storm is near or heading your way |
 | `binary_sensor.stormkeep_tornado_watch` | On during a tornado watch for your area |
-| `sensor.stormkeep_storm_arrival` | When the storm could reach your area |
+| `sensor.stormkeep_storm_arrival` | When the storm could reach your area (a time, so automations can count down to it) |
 | `sensor.stormkeep_nearest_radar_rotation` | Miles to the nearest radar rotation |
 | `binary_sensor.stormkeep_weather_data` | Off if the Weather Service can't be reached |
 | `switch.stormkeep_alarms` | Turn Stormkeep's speakers, phone alerts and lights off and on |
@@ -221,6 +237,25 @@ automation:
       - action: cover.close_cover
         target:
           entity_id: cover.storm_shutters
+```
+
+And one that counts down: announce on the kitchen speaker 10 minutes before a storm reaches your area.
+
+```yaml
+automation:
+  - alias: Storm 10 minutes away
+    triggers:
+      - trigger: template
+        value_template: >
+          {{ states('sensor.stormkeep_storm_arrival') not in ['unknown', 'unavailable']
+             and now() >= as_datetime(states('sensor.stormkeep_storm_arrival')) - timedelta(minutes=10) }}
+    actions:
+      - action: tts.speak
+        target:
+          entity_id: tts.home_assistant_cloud
+        data:
+          media_player_entity_id: media_player.kitchen
+          message: The storm is about 10 minutes from reaching our area.
 ```
 
 Actions: `stormkeep.test` (with `kind`: `tornado_warning`, `nearby`, `watch`, `rotation` or `all_clear`) and `stormkeep.silence`.
