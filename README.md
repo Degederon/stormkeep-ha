@@ -14,31 +14,97 @@
 
 </div>
 
-Stormkeep watches every National Weather Service warning and watch for your home, plus live radar, and makes sure the whole house hears about it. It covers tornadoes, severe thunderstorms, hurricanes and tropical storms, storm surge, flash floods and floods, winter storms, extreme wind, and emergency alerts such as evacuations, shelter in place and hazardous materials.
+Stormkeep watches **every National Weather Service warning and watch for your home**, plus live radar, and makes sure the whole house hears about it. Hurricanes, tropical storms, storm surge, tornadoes, severe thunderstorms, flash floods, floods, extreme wind, winter storms, wildfires, tsunamis, and emergency orders like evacuations, shelter in place and hazardous materials.
 
-How loud it gets depends on how dangerous the alert is:
-- **Tornado or extreme wind warning for your home:** a siren on your speakers, the warning read aloud, critical alerts to your phones that ring even on silent, and your lights flash red.
-- **Any other warning for your home:** a chime, the warning read aloud, and urgent phone alerts.
-- **Watches and storms nearby:** a phone notice, with how far away the storm is and when it could reach you.
+It speaks each warning on your speakers with what to do about it, sends it to every phone in the house, and for the most dangerous warnings sounds a siren, rings phones through silent mode and flashes your lights red.
+
+<div align="center"><img src="https://raw.githubusercontent.com/Degederon/stormkeep-ha/main/docs/images/sidebar-app.png" alt="The Stormkeep sidebar app during a tornado warning" width="100%"></div>
 
 It matches the look of [HouseCall](https://github.com/Degederon/HouseCall), [Glass Message Board](https://github.com/Degederon/GlassMessageBoard) and [Grand Marquee](https://github.com/Degederon/grand-marquee).
 
 > **Safety notice:** Stormkeep is not an official warning service and is not made or endorsed by the National Weather Service. Alerts can be late or missed if the internet, a data source, a device or Home Assistant fails. Always keep a second way to get warnings, such as a NOAA Weather Radio or the emergency alerts on your phone.
 
-## What it does
+## Every kind of severe weather
 
-| | |
+The map card names the alert, draws the warning area in the Weather Service's own colors, and shows your home and how far your warning distance reaches.
+
+<table>
+<tr>
+<td align="center" width="33%"><img src="https://raw.githubusercontent.com/Degederon/stormkeep-ha/main/docs/images/card-tornado.png" alt="Tornado warning" width="260"><br><sub><b>Tornado warning</b></sub></td>
+<td align="center" width="33%"><img src="https://raw.githubusercontent.com/Degederon/stormkeep-ha/main/docs/images/card-hurricane.png" alt="Hurricane and storm surge warnings" width="260"><br><sub><b>Hurricane and storm surge warnings</b></sub></td>
+<td align="center" width="33%"><img src="https://raw.githubusercontent.com/Degederon/stormkeep-ha/main/docs/images/card-tropical.png" alt="Tropical storm warning and flood watch" width="260"><br><sub><b>Tropical storm warning and flood watch</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><img src="https://raw.githubusercontent.com/Degederon/stormkeep-ha/main/docs/images/card-flood.png" alt="Flash flood warning" width="260"><br><sub><b>Flash flood warning</b></sub></td>
+<td align="center" width="33%"><img src="https://raw.githubusercontent.com/Degederon/stormkeep-ha/main/docs/images/card-wind.png" alt="Extreme wind warning" width="260"><br><sub><b>Extreme wind warning</b></sub></td>
+<td align="center" width="33%"><img src="https://raw.githubusercontent.com/Degederon/stormkeep-ha/main/docs/images/card-evac.png" alt="Evacuation order" width="260"><br><sub><b>Evacuation order</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><img src="https://raw.githubusercontent.com/Degederon/stormkeep-ha/main/docs/images/card-nearby.png" alt="Storm heading your way" width="260"><br><sub><b>Storm heading your way</b></sub></td>
+<td align="center" width="33%"><img src="https://raw.githubusercontent.com/Degederon/stormkeep-ha/main/docs/images/card-watch.png" alt="Tornado watch" width="260"><br><sub><b>Tornado watch</b></sub></td>
+<td align="center" width="33%"><img src="https://raw.githubusercontent.com/Degederon/stormkeep-ha/main/docs/images/card-clear.png" alt="All clear" width="260"><br><sub><b>All clear</b></sub></td>
+</tr>
+</table>
+
+## What it covers, and how loud it gets
+
+The more dangerous the alert, the harder Stormkeep works to make sure you hear it.
+
+| Alert | Speakers | Phones | Lights |
+|---|---|---|---|
+| 🌪️ **Tornado warning**, **tornado emergency**, 💨 **extreme wind warning** for your home | Siren, then the warning read aloud. Repeats every few minutes until someone presses **Silence**. | **Critical alert:** rings through silent and Do Not Disturb | Flash red, then stay red until the warning ends |
+| 🌀 **Hurricane**, 🌧️ **tropical storm**, 🌊 **storm surge** warnings for your home | Chime, then the warning and what to do | **Time-sensitive** alert | |
+| ⛈️ **Severe thunderstorm**, 💧 **flash flood**, **flood** warnings for your home | Chime, then the warning and what to do | **Time-sensitive** alert | |
+| ❄️ **Blizzard**, **ice storm**, **snow squall**, 🌫️ **dust storm**, 🔥 **fire**, 🌊 **tsunami** and **earthquake** warnings for your home | Chime, then the warning and what to do | **Time-sensitive** alert | |
+| 🚨 **Evacuation**, **shelter in place**, ☣️ **hazardous materials**, **civil danger** and **law enforcement** alerts for your home | Chime, then the order and what to do | **Time-sensitive** alert | |
+| 📍 **Storm heading your way:** a tornado or severe thunderstorm warning nearby | Chime, distance, direction, speed and *when it could reach you* | **Time-sensitive** alert | |
+| 👁️ **Watches:** tornado, severe thunderstorm, hurricane, tropical storm, storm surge and flood | Optional | Notice | |
+| 🔄 **Radar rotation** near home, often before a warning is issued | Chime and heads-up | Notice | |
+| ✅ **All clear** when the warning for your home ends | Spoken | Notice | Put back how they were |
+
+## What you'll hear
+
+Every warning comes with the Weather Service's safety advice for that kind of danger. These are real messages from Stormkeep:
+
+| Alert | Spoken on your speakers and sent to your phones |
 |---|---|
-| 🌪️ **Tornado or extreme wind warning for home** | Siren, then the warning read aloud on your speakers. Critical phone alerts. Lights flash red, then stay red until you press **Silence** or the warning ends. |
-| ⚠️ **Every other warning for home** | Severe thunderstorm, hurricane, tropical storm, storm surge, flash flood, flood, blizzard, ice storm, snow squall, dust storm, fire, tsunami, and emergency alerts like evacuation, shelter in place and hazardous materials: a chime and the warning read aloud, plus urgent phone alerts. |
-| 📍 **Storms nearby** | A tornado or severe storm warning within your warning distance, or heading your way within the hour, with *when it could reach you*. |
-| 👁️ **Watches** | Tornado, severe thunderstorm, hurricane, tropical storm, storm surge and flood watches: a phone notice, and spoken if you want. |
-| 🌀 **Radar rotation** | A heads-up when radar sees a rotating storm near home, often before a warning is issued. |
-| ✅ **All clear** | Spoken and sent to phones when the warning for your home ends. Your lights go back to how they were. |
-| 🗺️ **Map card** | Live radar loop, warning areas and your home, in the glass style. |
-| 📺 **Sidebar app** | The full Stormkeep map, with forecast paths and a map key, in the Home Assistant sidebar. |
+| Tornado warning | *"Tornado Warning for your home. Take shelter now in a basement or an interior room on the lowest floor, away from windows. It could reach your area around 11:51 AM. In effect until 12:27 PM."* |
+| Hurricane warning | *"Hurricane Warning for your home. Hurricane conditions are expected. Finish preparations and follow evacuation orders from local officials. In effect until tomorrow at 11:47 AM."* |
+| Storm surge warning | *"Storm Surge Warning for your home. Life-threatening flooding from rising ocean water is expected. Leave if told to evacuate."* |
+| Tropical storm warning | *"Tropical Storm Warning for your home. Tropical storm winds are expected. Finish preparations, secure outdoor objects and stay indoors."* |
+| Flash flood warning | *"Flash Flood Warning for your home. Move to higher ground now. Never drive or walk through flooded roads."* |
+| Extreme wind warning | *"Extreme Wind Warning for your home. Take shelter now in an interior room on the lowest floor, away from windows. Winds of 115 miles per hour or more are expected."* |
+| Evacuation order | *"Evacuation Immediate for your home. Leave now. Follow directions from local officials."* |
+| Storm heading your way | *"Severe Thunderstorm Warning near your home. The storm is 15 miles west, moving east at 35 miles per hour. It could reach your area around 11:48 AM."* |
+| Flood watch | *"A Flood Watch is in effect for your area. Flooding is possible. Be ready to move to higher ground. In effect until Monday at 11:47 AM."* |
+| Tornado watch | *"A Tornado Watch is in effect for your area. Tornadoes are possible. Know where you would take shelter, and keep watching for warnings."* |
 
-<div align="center"><img src="https://raw.githubusercontent.com/Degederon/stormkeep-ha/main/docs/images/card-tornado-warning.png" alt="Stormkeep card during a tornado warning" width="420"></div>
+<table>
+<tr>
+<td align="center" width="40%"><img src="https://raw.githubusercontent.com/Degederon/stormkeep-ha/main/docs/images/phone-alerts.png" alt="Stormkeep alerts on a phone" width="300"><br><sub><b>Alerts on your phones</b> (illustration)</sub></td>
+<td>
+
+### On your phones
+
+- **Tornado and extreme wind warnings** are **critical alerts**. On iPhone they ring even on silent and Do Not Disturb. On Android they use the alarm volume.
+- **Other warnings** are **time-sensitive**, so they can break through Focus modes.
+- **Watches and all clears** arrive as normal notices.
+- Tap an alert to open your storm dashboard, if you pick one in the settings.
+- Each alert replaces the last one for the same warning, so your lock screen doesn't fill up.
+
+</td>
+</tr>
+</table>
+
+## The sidebar app
+
+The full Stormkeep map, right in the Home Assistant sidebar:
+- every active warning in the country, with a radar loop;
+- **forecast paths** showing where each storm is heading, **when it's closest to you**, and when it clears;
+- a big banner when a warning covers your home;
+- a **map key** explaining every color and line.
+
+Your home is already set from Home Assistant.
 
 ## Features
 
@@ -86,6 +152,11 @@ It matches the look of [HouseCall](https://github.com/Degederon/HouseCall), [Gla
 
 Open **Settings** > **Devices & services** > **Stormkeep** > **Configure** to change any of these:
 
+<table><tr>
+<td align="center"><img src="https://raw.githubusercontent.com/Degederon/stormkeep-ha/main/docs/images/settings-1.png" alt="Stormkeep settings, first part" width="420"></td>
+<td align="center"><img src="https://raw.githubusercontent.com/Degederon/stormkeep-ha/main/docs/images/settings-2.png" alt="Stormkeep settings, second part" width="420"></td>
+</tr></table>
+
 | Setting | What it does |
 |---|---|
 | Warning distance | Warnings this close to home count as nearby (5 to 50 miles). |
@@ -101,11 +172,13 @@ Open **Settings** > **Devices & services** > **Stormkeep** > **Configure** to ch
 
 ## Use Stormkeep in automations
 
+<div align="center"><img src="https://raw.githubusercontent.com/Degederon/stormkeep-ha/main/docs/images/device.png" alt="The Stormkeep device in Home Assistant" width="640"></div>
+
 | Entity | What it tells you |
 |---|---|
-| `sensor.stormkeep_status` | `all_clear`, `watch`, `nearby`, `warning`, `tornado_warning` or `tornado_emergency`, with every alert in its attributes |
+| `sensor.stormkeep_status` | `all_clear`, `watch`, `nearby`, `warning`, `tornado_warning` or `tornado_emergency`, with every alert (its name, area and distance) in its attributes |
 | `binary_sensor.stormkeep_tornado_warning` | On during a tornado warning for your home |
-| `binary_sensor.stormkeep_warning_at_home` | On during any warning for your home |
+| `binary_sensor.stormkeep_warning_at_home` | On during any warning for your home: hurricane, flood, evacuation and all the rest |
 | `binary_sensor.stormkeep_storm_nearby` | On when a warned storm is near or heading your way |
 | `binary_sensor.stormkeep_tornado_watch` | On during a tornado watch for your area |
 | `sensor.stormkeep_storm_arrival` | When the storm could reach your area |
@@ -114,7 +187,7 @@ Open **Settings** > **Devices & services** > **Stormkeep** > **Configure** to ch
 | `switch.stormkeep_alarms` | Turn Stormkeep's speakers, phone alerts and lights off and on |
 | `button.stormkeep_silence` | Stop the alarm and put the lights back |
 
-Every alert also fires a `stormkeep_alert` event. Example: light the way to your safe room during a tornado warning.
+Every alert also fires a `stormkeep_alert` event with the alert's name (`event`), `level`, `message` and whether it's `at_home`. Example: light the way to your safe room during a tornado warning.
 
 ```yaml
 automation:
@@ -129,6 +202,25 @@ automation:
           entity_id: light.hallway
         data:
           brightness_pct: 100
+```
+
+Another example: close the hurricane shutters as soon as a hurricane warning is issued for your home.
+
+```yaml
+automation:
+  - alias: Hurricane warning - close the shutters
+    triggers:
+      - trigger: event
+        event_type: stormkeep_alert
+        event_data:
+          kind: alert
+          event: Hurricane Warning
+          at_home: true
+          test: false
+    actions:
+      - action: cover.close_cover
+        target:
+          entity_id: cover.storm_shutters
 ```
 
 Actions: `stormkeep.test` (with `kind`: `tornado_warning`, `nearby`, `watch`, `rotation` or `all_clear`) and `stormkeep.silence`.

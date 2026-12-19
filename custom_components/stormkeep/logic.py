@@ -281,11 +281,53 @@ def evaluate(home_features: list, area_features: list, lat: float, lon: float, r
 
 
 # ----------------------------------------------------------------- spoken text
-def _clock(iso: str | None, tz) -> str:
+def _clock(iso: str | None, tz, now: datetime | None = None) -> str:
+    """'3:15 PM', 'tomorrow at 3:15 PM' or 'Monday at 3:15 PM'."""
     if not iso:
         return ""
     t = datetime.fromisoformat(iso).astimezone(tz)
-    return t.strftime("%I:%M %p").lstrip("0")
+    hm = t.strftime("%I:%M %p").lstrip("0")
+    today = (now or datetime.now(timezone.utc)).astimezone(tz).date()
+    days = (t.date() - today).days
+    if days == 1:
+        return f"tomorrow at {hm}"
+    if days > 1:
+        return f"{t.strftime('%A')} at {hm}"
+    return hm
+
+
+SHELTER = "Take shelter now in a basement or an interior room on the lowest floor, away from windows."
+# what to do, for each kind of warning or watch (the National Weather Service's own safety advice, shortened)
+ADVICE = {
+    "Tornado Warning": SHELTER,
+    "Extreme Wind Warning": "Take shelter now in an interior room on the lowest floor, away from windows. Winds of 115 miles per hour or more are expected.",
+    "Severe Thunderstorm Warning": "Damaging wind and large hail are possible. Move indoors and away from windows.",
+    "Hurricane Warning": "Hurricane conditions are expected. Finish preparations and follow evacuation orders from local officials.",
+    "Tropical Storm Warning": "Tropical storm winds are expected. Finish preparations, secure outdoor objects and stay indoors.",
+    "Storm Surge Warning": "Life-threatening flooding from rising ocean water is expected. Leave if told to evacuate.",
+    "Flash Flood Warning": "Move to higher ground now. Never drive or walk through flooded roads.",
+    "Flood Warning": "Flooding is happening or about to happen. Avoid flooded areas and never drive through water on the road.",
+    "Blizzard Warning": "Heavy snow and strong winds will make travel dangerous. Stay off the roads.",
+    "Ice Storm Warning": "Ice will make travel dangerous and may bring down trees and power lines. Stay off the roads.",
+    "Snow Squall Warning": "A sudden burst of heavy snow and near zero visibility is coming. Avoid travel.",
+    "Dust Storm Warning": "Visibility will drop suddenly. If driving, pull off the road, turn off your lights and keep your foot off the brake.",
+    "Tsunami Warning": "Move to high ground or inland right away, and stay there until officials say it is safe.",
+    "Fire Warning": "A fire is spreading. Be ready to leave right away, and follow directions from local officials.",
+    "Evacuation Immediate": "Leave now. Follow directions from local officials.",
+    "Shelter In Place Warning": "Stay indoors. Close windows and doors, and turn off fans and air conditioning that bring in outside air.",
+    "Hazardous Materials Warning": "Follow directions from local officials. Stay indoors with windows closed unless told to leave.",
+    "Civil Danger Warning": "Follow directions from local officials.",
+    "Law Enforcement Warning": "Follow directions from local officials.",
+    "Nuclear Power Plant Warning": "Follow directions from local officials.",
+    "Earthquake Warning": "Drop, cover and hold on.",
+    "Volcano Warning": "Follow directions from local officials.",
+    "Tornado Watch": "Tornadoes are possible. Know where you would take shelter, and keep watching for warnings.",
+    "Severe Thunderstorm Watch": "Severe storms are possible. Keep watching for warnings.",
+    "Hurricane Watch": "Hurricane conditions are possible. Get your preparations and evacuation plan ready.",
+    "Tropical Storm Watch": "Tropical storm conditions are possible. Get your preparations ready.",
+    "Storm Surge Watch": "Life-threatening flooding from rising ocean water is possible. Be ready to evacuate.",
+    "Flood Watch": "Flooding is possible. Be ready to move to higher ground.",
+}
 
 
 def say_alert(item: dict, tz, test: bool = False) -> str:
@@ -295,9 +337,9 @@ def say_alert(item: dict, tz, test: bool = False) -> str:
     if lvl == STATUS_EMERGENCY:
         s = f"{pre}Tornado emergency for your home. A large, destructive tornado is confirmed. Take shelter now in a basement or an interior room on the lowest floor."
     elif lvl == STATUS_TORNADO:
-        s = f"{pre}{ev} for your home. Take shelter now in a basement or an interior room on the lowest floor, away from windows."
+        s = f"{pre}{ev} for your home. {ADVICE.get(ev, SHELTER)}"
     elif lvl == STATUS_WARNING:
-        s = f"{pre}{ev} for your home."
+        s = f"{pre}{ev} for your home." + (f" {ADVICE[ev]}" if ev in ADVICE else "")
     elif lvl == STATUS_NEARBY:
         s = f"{pre}{ev} near your home"
         if item.get("storm_distance_mi") is not None:
@@ -306,7 +348,7 @@ def say_alert(item: dict, tz, test: bool = False) -> str:
             s += f", {item['moving'].replace(' mph', ' miles per hour')}"
         s += "."
     elif lvl == STATUS_WATCH:
-        s = f"{pre}A {ev} is in effect for your area. Be ready to take shelter."
+        s = f"{pre}A {ev} is in effect for your area. {ADVICE.get(ev, 'Keep watching for warnings.')}"
     else:
         s = f"{pre}{item['headline']}"
     if item.get("arrival") and lvl in (STATUS_NEARBY, STATUS_TORNADO, STATUS_WARNING):

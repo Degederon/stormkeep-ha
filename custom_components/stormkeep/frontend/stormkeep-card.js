@@ -11,6 +11,11 @@
     "Flash Flood Warning": "#00d26a", "Special Marine Warning": "#ffa500", "Tornado Watch": "#ffd400",
     "Severe Thunderstorm Watch": "#db7093", "Flood Watch": "#2e8b57", "Hurricane Warning": "#dc143c",
     "Tropical Storm Warning": "#b22222", "Storm Surge Warning": "#b524f7",
+    // official Weather Service colors for the other warning types
+    "Flood Warning": "#00ff00", "Blizzard Warning": "#ff4500", "Ice Storm Warning": "#8b008b", "Snow Squall Warning": "#c71585",
+    "Dust Storm Warning": "#ffe4c4", "Tsunami Warning": "#fd6347", "Fire Warning": "#a0522d", "Evacuation Immediate": "#7fff00",
+    "Shelter In Place Warning": "#fa8072", "Hazardous Materials Warning": "#9370db", "Civil Danger Warning": "#ffb6c1",
+    "Earthquake Warning": "#8b4513", "Hurricane Watch": "#ff00ff", "Tropical Storm Watch": "#f08080", "Storm Surge Watch": "#db7ff7",
   };
   const STATUS = {
     all_clear: { label: "All clear", color: "#7CF0B5", tint: "rgba(124,240,181,0.14)" },
@@ -173,7 +178,11 @@
       const s = STATUS[st?.state] || STATUS.all_clear;
       const pill = this.$(".status");
       pill.style.background = s.tint; pill.style.borderColor = s.color + "88"; pill.querySelector("i").style.background = s.color;
-      pill.querySelector("span").textContent = st ? s.label : "Stormkeep not set up";
+      // name the worst alert ("Hurricane warning", "Flash flood warning", "Tornado watch") instead of a generic word
+      const top = (a.alerts || []).find((x) => x.level === st?.state);
+      const named = top && top.event && ["warning", "watch", "tornado_warning"].includes(st.state)
+        ? top.event.charAt(0) + top.event.slice(1).toLowerCase() : null;
+      pill.querySelector("span").textContent = st ? (named || s.label) : "Stormkeep not set up";
       this.$(".sub").textContent = st ? (a.headline || "") : "Add the Stormkeep integration first.";
       const alarm = st && ["tornado_warning", "tornado_emergency"].includes(st.state);
       this.$(".card").classList.toggle("alarm", !!alarm);
@@ -305,7 +314,7 @@
       const t = this.$(".time");
       const newest = this._frames[this._frames.length - 1];
       t.querySelector("span").textContent = this._frames.length > 1
-        ? `Radar loop · last ${this._frames.length > 1 ? 50 : 0} min · ${f.time ? hm(f.time) : "−" + f.off + " min"}${i === this._frames.length - 1 ? " (newest)" : ""}`
+        ? `Radar loop · last ${this._frames.length > 1 ? 50 : 0} min · ${f.time ? hm(f.time) : f.off ? f.off + " min ago" : "now"}${i === this._frames.length - 1 ? " (newest)" : ""}`
         : `Radar ${newest.time ? hm(newest.time) : "now"}`;
       t.style.setProperty("--p", `${((i + 1) / this._frames.length) * 100}%`);
     }

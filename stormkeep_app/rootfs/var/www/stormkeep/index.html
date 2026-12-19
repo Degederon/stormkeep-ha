@@ -1684,7 +1684,7 @@ function status(res){
   el.className = '';
   if (!hasHome()){ el.className = 'l0x'; el.innerHTML = 'Set your home location<small>Needed to know if a warning is yours</small>'; return; }
   const lv = top ? top.level : 0;
-  if (lv === 3){ el.className = 'l3'; const a = arrival(top); el.innerHTML = `${titleOf(top)}. TAKE SHELTER NOW<small>${a ? esc(`Arrives ~${a.clock} (in ${a.min} min) · `) : ''}${esc(top.p.parameters?.tornadoDetection?.[0] || '')} · until ${esc(new Date(top.p.expires).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}))}</small>`; }
+  if (lv === 3){ el.className = 'l3'; const a = arrival(top); el.innerHTML = `${titleOf(top)}. TAKE SHELTER NOW<small>${a ? esc(`Arrives ~${a.clock} (in ${a.min} min) · `) : ''}${top.p.parameters?.tornadoDetection?.[0] ? esc(top.p.parameters.tornadoDetection[0]) + ' · ' : ''}until ${esc(new Date(top.p.expires).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}))}</small>`; }
   else if (lv === 2){ el.className = 'l2'; el.innerHTML = `Tornado warning nearby<small>${esc(threatText(top))}</small>`; }
   else if (lv === 1){ el.className = 'l1'; el.innerHTML = `${esc(top.ev)} for your area<small>Stay alert and keep the sound armed</small>`; }
   else el.innerHTML = `All clear at home<small>${res.length} alert(s) elsewhere · radius ${S.radius} mi</small>`;

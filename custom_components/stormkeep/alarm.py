@@ -194,7 +194,7 @@ class Alarm:
 
     async def _push_for(self, a: dict, msg: str) -> None:
         if self.armed:
-            await self._push(a["event"], msg, critical=a["level"] in TORNADO, urgent=a["level"] != STATUS_WATCH, tag=f"stormkeep_{a['key']}")
+            await self._push(a["event"] + (" for home" if a.get("at_home") and a["level"] != STATUS_WATCH else ""), msg, critical=a["level"] in TORNADO, urgent=a["level"] != STATUS_WATCH, tag=f"stormkeep_{a['key']}")
 
     async def async_all_clear(self, a: dict, test: bool = False) -> None:
         msg = f"{'Test. ' if test else ''}The {a['event']} for your home has ended."

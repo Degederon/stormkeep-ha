@@ -20,7 +20,7 @@ class StormkeepEntity(CoordinatorEntity[StormkeepCoordinator]):
             identifiers={(DOMAIN, coordinator.entry.entry_id)},
             name=NAME,
             manufacturer="Jay Appell",
-            model="Tornado and storm alarm",
+            model="Severe weather and emergency alarm",
             sw_version=VERSION,
             entry_type=DeviceEntryType.SERVICE,
             configuration_url="https://github.com/Degederon/stormkeep-ha",
