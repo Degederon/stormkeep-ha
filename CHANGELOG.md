@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1 (December 2026)
+- **Map card stays centered on your home.** The dashboard often sizes the card after the map is drawn, which left home off in a corner. Home now stays in the middle until you move the map yourself.
+- **New ⌂ button** on the map takes you back to home.
+- **The map card now loads even if the Weather Service is unreachable when Home Assistant starts.** Before, the dashboard showed "Configuration error" until the next restart.
+- **The card grows to its map height** instead of overlapping the cards below it.
+- **New tests** for a hurricane warning, a flash flood warning and an evacuation order.
+- **Test dashboard** (docs/test-dashboard.yaml) with the map, every sensor and a button for each test.
+
 ## 1.0.0 (December 2026)
 - First release of Stormkeep for Home Assistant.
 - **Integration:** every National Weather Service warning and watch for your home (tornado, severe thunderstorm, hurricane, tropical storm, storm surge, flood, winter storm, extreme wind and emergency alerts) and nearby storms, storm arrival times, and radar rotation heads-ups from Iowa State, checked every minute.

@@ -126,7 +126,8 @@
       if (this._map) this._applyStyle();
     }
     getCardSize() { return Math.ceil((this._config?.height || 420) / 50) + 2; }
-    getGridOptions() { return { rows: 8, columns: 12, min_rows: 6, min_columns: 6 }; }
+    // "auto" lets the card be as tall as its map height setting, so it never overlaps the cards below it
+    getGridOptions() { return { rows: "auto", columns: 12, min_columns: 6 }; }
 
     set hass(hass) {
       this._hass = hass;
@@ -169,7 +170,7 @@
       loadLeaflet().then(() => this._initMap()).catch((e) => { this.$(".time span").textContent = "Map could not load: " + e; });
     }
 
-    connectedCallback() { if (this._map) { this._startTimers(); setTimeout(() => this._map.invalidateSize(), 50); } }
+    connectedCallback() { if (this._map) { this._startTimers(); setTimeout(() => this._goHome(false), 50); } }
     disconnectedCallback() { this._stopTimers(); }
 
     _render() {
@@ -224,7 +225,34 @@
       this._applyStyle();
       this._radius = this._ent("status")?.attributes?.radius_mi || 15;
       this._drawHome();
-      new ResizeObserver(() => map.invalidateSize({ pan: false })).observe(el);
+      // The dashboard often sizes the card after the map is made, which used to leave home off in a corner.
+      // Until someone moves the map themselves, keep home in the middle whenever the card changes size.
+      this._userMoved = false;
+      map.on("dragstart", () => { this._userMoved = true; });
+      map.on("zoomstart", (e) => { if (!this._autoZoom) this._userMoved = true; });
+      this._goHome = (force) => {
+        if (force) this._userMoved = false;
+        map.invalidateSize({ pan: false });
+        if (!this._userMoved) {
+          this._autoZoom = true;
+          map.setView([this._hass.config.latitude, this._hass.config.longitude], force ? +this._config.zoom : map.getZoom(), { animate: !!force });
+          setTimeout(() => { this._autoZoom = false; }, 600);
+        }
+      };
+      new ResizeObserver(() => this._goHome(false)).observe(el);
+      const HomeCtl = L.Control.extend({
+        options: { position: "topleft" },
+        onAdd: () => {
+          const b = L.DomUtil.create("a", "leaflet-bar sk-home");
+          b.href = "#"; b.title = "Back to home"; b.setAttribute("role", "button"); b.setAttribute("aria-label", "Back to home");
+          b.textContent = "⌂";
+          b.style.cssText = "display:block;width:30px;height:30px;line-height:30px;text-align:center;font-size:18px;background:#fff;color:#333;text-decoration:none;cursor:pointer";
+          L.DomEvent.on(b, "click", (e) => { L.DomEvent.stop(e); this._goHome(true); });
+          L.DomEvent.disableClickPropagation(b);
+          return b;
+        },
+      });
+      new HomeCtl().addTo(map);
       map.on("movestart zoomstart", () => { this._waiting = true; this._waitStart = Date.now(); });
       map.on("moveend zoomend", () => { this._waitStart = Date.now(); this._schedule(); });
       this._frames = []; this._fi = 0; this._waiting = true; this._waitStart = Date.now();

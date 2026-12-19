@@ -72,6 +72,17 @@ def _register_services(hass: HomeAssistant) -> None:
     hass.services.async_register(DOMAIN, "silence", silence)
 
 
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+
+
+async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
+    """Load the map card and the actions as soon as Home Assistant starts,
+    even if the Weather Service can't be reached yet."""
+    await _register_frontend(hass)
+    _register_services(hass)
+    return True
+
+
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     coordinator = StormkeepCoordinator(hass, entry)
     alarm = Alarm(hass, coordinator)
@@ -80,8 +91,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     entry.runtime_data = coordinator
     await coordinator.async_config_entry_first_refresh()
 
-    await _register_frontend(hass)
-    _register_services(hass)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_on_unload(entry.add_update_listener(_async_reload))
     return True
@@ -95,6 +104,4 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
     if ok:
         await entry.runtime_data.alarm.async_stop()
-        for svc in ("test", "silence"):
-            hass.services.async_remove(DOMAIN, svc)
     return ok
