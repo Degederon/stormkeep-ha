@@ -289,8 +289,6 @@ Stormkeep has no accounts, ads or tracking. Your home location stays in Home Ass
 
 ## License
 
-The integration and map card are [MIT](LICENSE) © 2026 Jay Appell (Degederon).
-
-The sidebar app (the `stormkeep_app` folder) has [its own license](stormkeep_app/LICENSE): free for personal use, but it may not be sold, redistributed or used in another product. It contains the same map as the Stormkeep app for Windows.
+Freeware by Jay Appell (Degederon). Everything in this repository, including the sidebar app, is free to use, copy, change and share under the [MIT license](LICENSE). Leaflet, the map library, is included under its own BSD 2-Clause license.
 
 Stormkeep is provided as is, without warranty. It is not an official warning service; see the safety notice at the top.

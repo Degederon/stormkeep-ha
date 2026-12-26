@@ -16,4 +16,4 @@
 - **Sensors and events** for your own automations, plus Silence, Test and an Alarms switch.
 - **Map card** in the glass style: names the alert ("Hurricane warning", "Flash flood warning"), live radar loop, warning areas in the Weather Service's colors, home and rotation, with Esri or USGS maps.
 - **Sidebar app:** the full Stormkeep map in the Home Assistant sidebar.
-- **License:** MIT for the integration and card; the sidebar app keeps its own personal-use license.
+- **License:** MIT for everything, including the sidebar app.
