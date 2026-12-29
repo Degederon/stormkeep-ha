@@ -107,6 +107,17 @@ views:
         columns: 6
         rows: 2
     - type: button
+      name: Severe thunderstorm
+      icon: mdi:weather-lightning
+      tap_action:
+        action: perform-action
+        perform_action: stormkeep.test
+        data:
+          kind: severe_thunderstorm_warning
+      grid_options:
+        columns: 6
+        rows: 2
+    - type: button
       name: Flash flood warning
       icon: mdi:home-flood
       tap_action:

@@ -10,7 +10,7 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.11%2B-41BDF5.svg?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
-[![Version](https://img.shields.io/badge/version-1.0.2-6E56CF.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.1.0-6E56CF.svg)](CHANGELOG.md)
 [![Languages](https://img.shields.io/badge/languages-Python%20%7C%20JavaScript-2EA043.svg)](#)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -18,7 +18,7 @@
 
 Stormkeep watches **every National Weather Service warning and watch for your home**, plus live radar, and makes sure the whole house hears about it. Hurricanes, tropical storms, storm surge, tornadoes, severe thunderstorms, flash floods, floods, extreme wind, winter storms, wildfires, tsunamis, and emergency orders like evacuations, shelter in place and hazardous materials.
 
-It speaks each warning on your speakers with what to do about it, sends it to every phone in the house, and for the most dangerous warnings sounds a siren, rings phones through silent mode and flashes your lights red.
+It speaks each warning on your speakers and Alexa devices with what to do about it, sends it to every phone in the house, and for the most dangerous warnings sounds a siren, rings phones through silent mode and flashes your lights red.
 
 <div align="center"><img src="https://raw.githubusercontent.com/Degederon/stormkeep-ha/main/docs/images/sidebar-app.png" alt="The Stormkeep sidebar app during a tornado warning" width="100%"></div>
 
@@ -55,12 +55,12 @@ The more dangerous the alert, the harder Stormkeep works to make sure you hear i
 | Alert | Speakers | Phones | Lights |
 |---|---|---|---|
 | 🌪️ **Tornado warning**, **tornado emergency**, 💨 **extreme wind warning** for your home | Siren, then the warning read aloud. Repeats every few minutes until someone presses **Silence**. | **Critical alert:** rings through silent and Do Not Disturb | Flash red, then stay red until the warning ends |
-| 🌀 **Hurricane**, 🌧️ **tropical storm**, 🌊 **storm surge** warnings for your home | Chime, then the warning and what to do | **Time-sensitive** alert | |
-| ⛈️ **Severe thunderstorm**, 💧 **flash flood**, **flood** warnings for your home | Chime, then the warning and what to do | **Time-sensitive** alert | |
-| ❄️ **Blizzard**, **ice storm**, **snow squall**, 🌫️ **dust storm**, 🔥 **fire**, 🌊 **tsunami** and **earthquake** warnings for your home | Chime, then the warning and what to do | **Time-sensitive** alert | |
-| 🚨 **Evacuation**, **shelter in place**, ☣️ **hazardous materials**, **civil danger** and **law enforcement** alerts for your home | Chime, then the order and what to do | **Time-sensitive** alert | |
+| 🌀 **Hurricane**, 🌧️ **tropical storm**, 🌊 **storm surge** warnings for your home | Chime, then the warning and what to do | **Time-sensitive** alert | Optional: flash in their own color |
+| ⛈️ **Severe thunderstorm**, 💧 **flash flood**, **flood** warnings for your home | Chime, then the warning and what to do | **Time-sensitive** alert | Optional: flash in their own color |
+| ❄️ **Blizzard**, **ice storm**, **snow squall**, 🌫️ **dust storm**, 🔥 **fire**, 🌊 **tsunami** and **earthquake** warnings for your home | Chime, then the warning and what to do | **Time-sensitive** alert | Optional: flash in their own color |
+| 🚨 **Evacuation**, **shelter in place**, ☣️ **hazardous materials**, **civil danger** and **law enforcement** alerts for your home | Chime, then the order and what to do | **Time-sensitive** alert | Optional: flash in their own color |
 | 📍 **Storm heading your way:** a tornado or severe thunderstorm warning nearby | Chime, distance, direction, speed and *when it could reach you* | **Time-sensitive** alert | |
-| 👁️ **Watches:** tornado, severe thunderstorm, hurricane, tropical storm, storm surge and flood | Optional | Notice | |
+| 👁️ **Watches:** tornado, severe thunderstorm, hurricane, tropical storm, storm surge and flood | Optional | Notice | Optional: flash in their own color |
 | 🔄 **Radar rotation** near home, often before a warning is issued | Chime and heads-up | Notice | |
 | ✅ **All clear** when the warning for your home ends | Spoken | Notice | Put back how they were |
 
@@ -132,6 +132,8 @@ Your home is already set from Home Assistant.
 - **No repeats:** each warning sounds once, even if Home Assistant restarts. Updates to the same warning don't set it off again. A worse warning always sounds.
 - **Repeat until heard:** a tornado warning for home repeats every few minutes (you choose, at most 6 times) until someone presses **Silence**, even if Home Assistant restarts or you save the settings in between.
 - **Critical phone alerts:** on iPhone they sound through silent and Do Not Disturb; on Android they use the alarm volume.
+- **Alexa speaks too:** Echo devices read each warning in Alexa's own voice.
+- **Lights by alert type:** pick which alerts flash the lights, and the color for each.
 - **Lights put back:** each light's color and brightness is saved before it flashes, and restored afterwards, even after a restart.
 - **Volume put back:** speakers are turned up for the alarm, then returned to their earlier volume.
 - **Made for automations:** sensors for every kind of alert, a storm arrival time, and a `stormkeep_alert` event.
@@ -191,13 +193,41 @@ Open **Settings** > **Devices & services** > **Stormkeep** > **Configure** to ch
 | Warning distance | Warnings this close to home count as nearby (5 to 50 miles). |
 | Radar rotation heads-ups | Speak up when radar sees rotation near home, and how far to look. |
 | Speakers, Voice | Where alerts are heard, and which text-to-speech voice reads them. |
+| Alexa devices | Echos that read alerts aloud. See [Alexa devices](#alexa-devices). |
 | Alarm sound | Tornado siren, Emergency Alert System tone, or voice only. |
 | Speaker volume | The volume used for alarms. |
 | Phones | Phones with the Home Assistant app. |
-| Lights, flash time | Lights that flash red for a tornado warning for home, and for how long. |
+| Lights, flash time | Lights that flash for alerts, and for how long. |
+| Alerts that flash the lights, Light colors | Which kinds of alert use the lights, and the color for each. See [Light colors](#light-colors). |
 | Repeat | Repeat the tornado alarm every few minutes until silenced (0 = never). |
 | Announce watches | Also speak watches, not just send them to phones. |
 | Open this dashboard | Where a phone alert takes you when tapped. |
+
+### Alexa devices
+
+Echos can't play Stormkeep's siren or voice as normal speakers, so they have their own setting. Alexa chimes and reads the warning.
+
+1. If your Echos aren't in Home Assistant yet, go to **Settings** > **Devices & services** > **Add integration** and add **Alexa Devices**. It's free and built in (Home Assistant 2025.6 or newer). Your Amazon account must use an authenticator app for two-step verification.
+2. Open **Settings** > **Devices & services** > **Stormkeep** > **Configure**.
+3. In **Alexa devices that speak alerts**, pick the **Announce** entry for each Echo, then click **Submit**.
+
+For several Echos, make a speaker group in the Alexa app and pick just that group. Amazon can delay messages sent to many devices one by one. Echos set up with **Alexa Media Player** from HACS also appear in the list.
+
+Alexa needs the internet and Amazon's service, so keep your phones turned on for alerts too.
+
+### Light colors
+
+| Alert for your home | Usual color |
+|---|---|
+| Tornado, extreme wind | Red |
+| Severe thunderstorm and other weather warnings | Orange |
+| Flood, storm surge, tsunami | Blue |
+| Hurricane, tropical storm | Purple |
+| Winter weather | Light blue |
+| Evacuation, fire and other emergency orders | Pink |
+| Watches | Yellow |
+
+Only tornado warnings flash the lights until you tick more under **Alerts that flash the lights**. Change the colors under **Light colors**. A tornado warning keeps the lights lit until it ends or you press **Silence**; other alerts flash and then put the lights back.
 
 ## Use Stormkeep in automations
 
@@ -271,7 +301,7 @@ automation:
           message: The storm is about 10 minutes from reaching our area.
 ```
 
-Actions: `stormkeep.test` (with `kind`: `tornado_warning`, `nearby`, `hurricane_warning`, `flash_flood_warning`, `evacuation`, `watch`, `rotation` or `all_clear`) and `stormkeep.silence`.
+Actions: `stormkeep.test` (with `kind`: `tornado_warning`, `nearby`, `hurricane_warning`, `severe_thunderstorm_warning`, `flash_flood_warning`, `evacuation`, `watch`, `rotation` or `all_clear`) and `stormkeep.silence`.
 
 ## Comments and feedback
 

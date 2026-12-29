@@ -236,6 +236,28 @@ def level_of(item: dict) -> str:
     return STATUS_CLEAR
 
 
+FLOOD_LIKE = ("Flood", "Storm Surge", "Tsunami")
+HURRICANE_LIKE = ("Hurricane", "Tropical Storm", "Typhoon")
+WINTER_LIKE = ("Winter", "Blizzard", "Ice Storm", "Snow", "Freez", "Freeze", "Cold", "Wind Chill", "Avalanche")
+EMERGENCY_LIKE = ("Evacuation", "Shelter", "Civil", "Nuclear", "Radiological", "Hazardous Materials", "Law Enforcement",
+                  "Earthquake", "Volcano", "Fire Warning")
+
+
+def light_kind(item: dict) -> str | None:
+    """Which light color an alert uses, or None if it never uses the lights (storms that are only nearby)."""
+    lvl, ev = item["level"], item["event"]
+    if lvl in (STATUS_TORNADO, STATUS_EMERGENCY):
+        return "tornado"
+    if lvl == STATUS_WATCH:
+        return "watch"
+    if lvl != STATUS_WARNING:
+        return None
+    for kind, words in (("flood", FLOOD_LIKE), ("hurricane", HURRICANE_LIKE), ("winter", WINTER_LIKE), ("emergency", EMERGENCY_LIKE)):
+        if any(w in ev for w in words):
+            return kind
+    return "storm"
+
+
 def evaluate(home_features: list, area_features: list, lat: float, lon: float, radius: float, now: datetime | None = None) -> dict:
     """Combine alerts covering home with polygon warnings nearby."""
     now = now or datetime.now(timezone.utc)

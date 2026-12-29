@@ -10,6 +10,7 @@ test:
             - tornado_warning
             - nearby
             - hurricane_warning
+            - severe_thunderstorm_warning
             - flash_flood_warning
             - evacuation
             - watch

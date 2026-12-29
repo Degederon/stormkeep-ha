@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 (December 2026)
+- **Alexa speaks the alerts.** Pick your Echo devices in Stormkeep's settings and Alexa chimes, then reads each warning aloud. Works with Home Assistant's Alexa Devices integration and with Alexa Media Player.
+- **Lights by alert type.** Choose which alerts flash your lights, each in its own color: tornado, severe storm, flood, hurricane, winter weather, emergency orders and watches. You can change every color. Until you choose more, only tornado warnings flash the lights, as before.
+- **Lights go back sooner.** When a tornado warning ends but another warning is still active, the lights now go back to how they were instead of staying red.
+- **New test** for a severe thunderstorm warning.
+
 ## 1.0.2 (December 2026)
 - **The tornado alarm keeps repeating after a restart.** Before, if Home Assistant restarted or you saved Stormkeep's settings during a tornado warning, the alarm stopped repeating. Thanks to Frenck for finding it.
 - **Silence is remembered.** A warning you silenced stays silent after a restart or a settings save. A new or worse warning still sounds.

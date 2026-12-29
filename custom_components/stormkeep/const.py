@@ -1,7 +1,7 @@
 """Constants for Stormkeep."""
 
 DOMAIN = "stormkeep"
-VERSION = "1.0.2"
+VERSION = "1.1.0"
 NAME = "Stormkeep"
 
 # frontend
@@ -15,14 +15,29 @@ CONF_ROT_ENABLED = "rotation"          # radar rotation heads-ups
 CONF_ROT_RADIUS = "rotation_radius"    # miles
 CONF_SPEAKERS = "speakers"             # media_player entity ids
 CONF_TTS = "tts_entity"                # tts.* entity id
+CONF_ALEXA = "alexa"                   # Alexa devices: notify.* entity ids, or alexa_media_* notify service names
 CONF_VOLUME = "volume"                 # 0.1 .. 1.0
 CONF_SOUND = "sound"                   # siren | eas | none
 CONF_PHONES = "phones"                 # notify service names (mobile_app_*), without "notify."
 CONF_LIGHTS = "lights"                 # light entity ids
 CONF_FLASH_SECONDS = "flash_seconds"
+CONF_LIGHT_ALERTS = "light_alerts"     # which kinds of alert (LIGHT_KINDS) use the lights
+CONF_LIGHT_COLORS = "light_colors"     # kind -> [r, g, b]
 CONF_REPEAT = "repeat_minutes"         # repeat the tornado alarm while it lasts (0 = never)
 CONF_SPEAK_WATCHES = "speak_watches"
 CONF_OPEN_DASHBOARD = "open_dashboard"  # path opened when a phone notification is tapped
+
+# kinds of alert for the lights, each with its usual color
+LIGHT_COLORS = {
+    "tornado": [255, 0, 0],
+    "storm": [255, 110, 0],
+    "flood": [0, 80, 255],
+    "hurricane": [160, 0, 255],
+    "winter": [0, 220, 255],
+    "emergency": [255, 0, 150],
+    "watch": [255, 200, 0],
+}
+LIGHT_KINDS = list(LIGHT_COLORS)
 
 DEFAULTS = {
     CONF_RADIUS: 15,
@@ -30,11 +45,14 @@ DEFAULTS = {
     CONF_ROT_RADIUS: 30,
     CONF_SPEAKERS: [],
     CONF_TTS: None,
+    CONF_ALEXA: [],
     CONF_VOLUME: 0.9,
     CONF_SOUND: "siren",
     CONF_PHONES: [],
     CONF_LIGHTS: [],
     CONF_FLASH_SECONDS: 30,
+    CONF_LIGHT_ALERTS: ["tornado"],
+    CONF_LIGHT_COLORS: LIGHT_COLORS,
     CONF_REPEAT: 5,
     CONF_SPEAK_WATCHES: True,
     CONF_OPEN_DASHBOARD: "",
