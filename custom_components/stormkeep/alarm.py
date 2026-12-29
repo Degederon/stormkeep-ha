@@ -87,7 +87,7 @@ class Alarm:
         self.armed = data.get("armed", True)
         self.channels.update({k: v for k, v in data.get("channels", {}).items() if k in CHANNELS})
         self.saved_lights = data.get("saved_lights", {})
-        # before 1.1.0 only a tornado warning used the lights, and it always kept them lit
+        # before 2.0.0 only a tornado warning used the lights, and it always kept them lit
         self._lights_hold = data.get("lights_hold", bool(self.saved_lights))
         # only for warnings that were still active at the last check; older ones are dropped here
         self.silenced = {k for k in data.get("silenced", []) if k in self.home_active}
