@@ -16,12 +16,13 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.http import KEY_HASS
 
 from .alarm import Alarm
-from .const import CARD_FILENAME, DOMAIN, STATIC_URL, VERSION
+from .const import CARD_FILENAME, CONF_VOLUME, DOMAIN, STATIC_URL, VERSION
 from .coordinator import StormkeepCoordinator
 
-PLATFORMS = [Platform.SENSOR, Platform.BINARY_SENSOR, Platform.BUTTON, Platform.SWITCH]
+PLATFORMS = [Platform.SENSOR, Platform.BINARY_SENSOR, Platform.BUTTON, Platform.SWITCH, Platform.NUMBER]
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
-TEST_KINDS = ["tornado_warning", "nearby", "hurricane_warning", "severe_thunderstorm_warning", "flash_flood_warning", "evacuation", "watch", "rotation", "all_clear"]
+TEST_KINDS = ["tornado_warning", "nearby", "hurricane_warning", "severe_thunderstorm_warning", "flash_flood_warning", "winter_warning",
+              "evacuation", "watch", "rotation", "all_clear"]
 
 
 async def _register_frontend(hass: HomeAssistant) -> None:
@@ -89,6 +90,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     await alarm.async_load()
     coordinator.alarm = alarm
     entry.runtime_data = coordinator
+    coordinator.loaded_options = dict(entry.options)
     await coordinator.async_config_entry_first_refresh()
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
@@ -97,6 +99,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 
 async def _async_reload(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    c = entry.runtime_data
+    old, c.loaded_options = c.loaded_options, dict(entry.options)
+    if {**old, CONF_VOLUME: None} == {**entry.options, CONF_VOLUME: None}:
+        c.alarm.notify()   # only the volume slider moved: no reload, so an alarm in progress carries on
+        return
     await hass.config_entries.async_reload(entry.entry_id)
 
 

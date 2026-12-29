@@ -1,7 +1,7 @@
 """Constants for Stormkeep."""
 
 DOMAIN = "stormkeep"
-VERSION = "1.1.0-beta.1"
+VERSION = "1.1.0-beta.2"
 NAME = "Stormkeep"
 
 # frontend
@@ -57,6 +57,7 @@ DEFAULTS = {
     CONF_SPEAK_WATCHES: True,
     CONF_OPEN_DASHBOARD: "",
 }
+CHANNELS = ["speakers", "alexa", "phones", "lights"]  # each has its own on/off switch
 SOUNDS = ["siren", "eas", "none"]
 
 # status, from calm to worst

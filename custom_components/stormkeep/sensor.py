@@ -1,4 +1,4 @@
-"""Stormkeep sensors: status, active alerts, storm arrival and nearest radar rotation."""
+"""Stormkeep sensors: status, active alerts, the worst alert and when it ends, storm arrival and nearest radar rotation."""
 
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import UnitOfLength
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.util import dt as dt_util
 
 from .const import STATUS_ORDER, VERSION
 from .entity import StormkeepEntity
@@ -28,7 +29,7 @@ KEEP = ("event", "level", "headline", "area", "at_home", "distance_mi", "storm_d
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, add: AddEntitiesCallback) -> None:
     c = entry.runtime_data
-    add([StatusSensor(c), CountSensor(c), ArrivalSensor(c), RotationSensor(c)])
+    add([StatusSensor(c), CountSensor(c), CurrentAlertSensor(c), AlertEndsSensor(c), ArrivalSensor(c), RotationSensor(c)])
 
 
 class StatusSensor(StormkeepEntity, SensorEntity):
@@ -79,6 +80,41 @@ class CountSensor(StormkeepEntity, SensorEntity):
     @property
     def native_value(self) -> int:
         return len([a for a in self.data.get("alerts") or [] if a.get("level") != "all_clear"])
+
+
+def _worst(data: dict) -> dict | None:
+    """The alert the status is about (the list is sorted worst first)."""
+    return next((a for a in data.get("alerts") or [] if a.get("level") != "all_clear"), None)
+
+
+class CurrentAlertSensor(StormkeepEntity, SensorEntity):
+    _attr_icon = "mdi:bullhorn-outline"
+
+    def __init__(self, coordinator) -> None:
+        super().__init__(coordinator, "current_alert")
+
+    @property
+    def native_value(self) -> str:
+        a = _worst(self.data)
+        return a["event"] if a else "No alerts"
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        a = _worst(self.data) or {}
+        return {k: a.get(k) for k in ("level", "headline", "at_home", "distance_mi")}
+
+
+class AlertEndsSensor(StormkeepEntity, SensorEntity):
+    _attr_device_class = SensorDeviceClass.TIMESTAMP
+    _attr_icon = "mdi:clock-end"
+
+    def __init__(self, coordinator) -> None:
+        super().__init__(coordinator, "current_alert_ends")
+
+    @property
+    def native_value(self) -> datetime | None:
+        t = dt_util.parse_datetime((_worst(self.data) or {}).get("expires") or "")
+        return t if t and t.tzinfo else None
 
 
 class ArrivalSensor(StormkeepEntity, SensorEntity):

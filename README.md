@@ -10,7 +10,7 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.11%2B-41BDF5.svg?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
-[![Version](https://img.shields.io/badge/version-1.1.0--beta.1-6E56CF.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.1.0--beta.2-6E56CF.svg)](CHANGELOG.md)
 [![Languages](https://img.shields.io/badge/languages-Python%20%7C%20JavaScript-2EA043.svg)](#)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -155,7 +155,7 @@ Click the button to open Stormkeep in your HACS and skip to step 4, or:
 6. Go to **Settings** > **Devices & services** > **Add integration**, search for **Stormkeep** and click it.
 7. **First screen:** your home is already filled in from Home Assistant. Choose your **Warning distance** (15 miles is a good start) and click **Submit**.
 8. **Second screen:** pick your **Speakers**, your **Phones** and the **Lights** to flash. Click **Submit**.
-9. On the Stormkeep page, click the **Test tornado alarm** button. Everything says **TEST**.
+9. On the Stormkeep page, click the **Test tornado alarm** button. Everything says **TEST**. There are test buttons for the other kinds of alert too.
 
 > **iPhone:** to let alerts ring on silent, open the iPhone **Settings** > **Notifications** > **Home Assistant** and turn on **Critical Alerts**.
 
@@ -243,7 +243,11 @@ Only tornado warnings flash the lights until you tick more under **Alerts that f
 | `sensor.stormkeep_storm_arrival` | When the storm could reach your area (a time, so automations can count down to it) |
 | `sensor.stormkeep_nearest_radar_rotation` | Miles to the nearest radar rotation |
 | `binary_sensor.stormkeep_weather_data` | Off if the Weather Service can't be reached |
-| `switch.stormkeep_alarms` | Turn Stormkeep's speakers, phone alerts and lights off and on |
+| `sensor.stormkeep_current_alert` | The name of the worst active alert, or `No alerts` |
+| `sensor.stormkeep_current_alert_ends` | When that alert ends |
+| `switch.stormkeep_alarms` | Turn all of Stormkeep's alarms off and on. Test buttons still work while it's off |
+| `switch.stormkeep_speaker_alerts`, `switch.stormkeep_alexa_alerts`, `switch.stormkeep_phone_alerts`, `switch.stormkeep_light_alerts` | Turn one way of alerting off and on, for tests too |
+| `number.stormkeep_alarm_volume` | The volume used for alarms (10 to 100%) |
 | `button.stormkeep_silence` | Stop the alarm and put the lights back |
 
 Every alert also fires a `stormkeep_alert` event with the alert's name (`event`), `level`, `message` and whether it's `at_home`. Example: light the way to your safe room during a tornado warning.
@@ -301,7 +305,7 @@ automation:
           message: The storm is about 10 minutes from reaching our area.
 ```
 
-Actions: `stormkeep.test` (with `kind`: `tornado_warning`, `nearby`, `hurricane_warning`, `severe_thunderstorm_warning`, `flash_flood_warning`, `evacuation`, `watch`, `rotation` or `all_clear`) and `stormkeep.silence`.
+Actions: `stormkeep.test` (with `kind`: `tornado_warning`, `nearby`, `hurricane_warning`, `severe_thunderstorm_warning`, `flash_flood_warning`, `winter_warning`, `evacuation`, `watch`, `rotation` or `all_clear`) and `stormkeep.silence`.
 
 ## Comments and feedback
 

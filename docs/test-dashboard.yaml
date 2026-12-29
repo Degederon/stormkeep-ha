@@ -47,6 +47,32 @@ views:
       name: Alarms
       grid_options:
         columns: full
+    - type: tile
+      entity: sensor.stormkeep_current_alert
+      name: Current alert
+    - type: tile
+      entity: sensor.stormkeep_current_alert_ends
+      name: Ends
+    - type: tile
+      entity: switch.stormkeep_speaker_alerts
+      name: Speaker
+    - type: tile
+      entity: switch.stormkeep_alexa_alerts
+      name: Alexa
+    - type: tile
+      entity: switch.stormkeep_phone_alerts
+      name: Phone
+    - type: tile
+      entity: switch.stormkeep_light_alerts
+      name: Light
+    - type: tile
+      entity: number.stormkeep_alarm_volume
+      name: Alarm volume
+      features:
+      - type: numeric-input
+        style: slider
+      grid_options:
+        columns: full
     - type: markdown
       content: '**Last message**
 
@@ -125,6 +151,17 @@ views:
         perform_action: stormkeep.test
         data:
           kind: flash_flood_warning
+      grid_options:
+        columns: 6
+        rows: 2
+    - type: button
+      name: Blizzard warning
+      icon: mdi:snowflake-alert
+      tap_action:
+        action: perform-action
+        perform_action: stormkeep.test
+        data:
+          kind: winter_warning
       grid_options:
         columns: 6
         rows: 2

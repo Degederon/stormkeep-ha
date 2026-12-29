@@ -15,6 +15,7 @@ from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
 from .const import (
+    CHANNELS,
     CONF_ALEXA,
     CONF_FLASH_SECONDS,
     CONF_LIGHT_ALERTS,
@@ -60,6 +61,7 @@ class Alarm:
         self.rotation: dict[str, Any] = {}       # last rotation heads-up
         self.home_active: dict[str, dict] = {}   # warnings covering home right now
         self.armed = True
+        self.channels = dict.fromkeys(CHANNELS, True)   # speakers, alexa, phones, lights: on or off, kept across restarts
         self.silenced: set[str] = set()          # warnings someone pressed Silence on, kept across restarts
         self._repeats: dict[str, int] = {}       # how often each alarm has repeated, kept across restarts
         self._last_sound: datetime | None = None  # kept across restarts, so the repeat carries on
@@ -83,6 +85,7 @@ class Alarm:
         self.rotation = data.get("rotation", {})
         self.home_active = data.get("home_active", {})
         self.armed = data.get("armed", True)
+        self.channels.update({k: v for k, v in data.get("channels", {}).items() if k in CHANNELS})
         self.saved_lights = data.get("saved_lights", {})
         # before 1.1.0 only a tornado warning used the lights, and it always kept them lit
         self._lights_hold = data.get("lights_hold", bool(self.saved_lights))
@@ -97,6 +100,7 @@ class Alarm:
             "rotation": self.rotation,
             "home_active": self.home_active,
             "armed": self.armed,
+            "channels": self.channels,
             "saved_lights": self.saved_lights,
             "lights_hold": self._lights_hold,
             "silenced": sorted(self.silenced),
@@ -112,6 +116,9 @@ class Alarm:
     def add_listener(self, cb) -> None:
         self._listeners.append(cb)
 
+    def notify(self) -> None:
+        self._changed()
+
     def _changed(self) -> None:
         for cb in self._listeners:
             cb()
@@ -120,6 +127,16 @@ class Alarm:
         self.armed = on
         if not on:
             await self.async_silence()
+        self._save()
+        self._changed()
+
+    async def async_set_channel(self, channel: str, on: bool) -> None:
+        """Turn one way of alerting on or off. Turning it off also stops it if it is alarming now."""
+        self.channels[channel] = on
+        if not on and channel == "lights":
+            await self._restore_lights()
+        elif not on and channel == "speakers" and self._volumes and self.opts[CONF_SPEAKERS]:
+            await self._call("media_player", "media_stop", {"entity_id": self.opts[CONF_SPEAKERS]})
         self._save()
         self._changed()
 
@@ -234,9 +251,10 @@ class Alarm:
         msg = f"{'Test. ' if test else ''}The {a['event']} for your home has ended."
         self.last_message = msg
         self._fire({"kind": "all_clear", "event": a["event"], "message": msg, "test": test})
-        self.silenced.clear()
-        self._repeats.clear()
-        await self._restore_lights()
+        if not (test and self.home_active):   # a test must not touch a real warning
+            self.silenced.clear()
+            self._repeats.clear()
+            await self._restore_lights()
         if self.armed or test:
             await self._say(msg, "chime")
             await self._push("All clear", msg, critical=False, tag="stormkeep_clear")
@@ -281,6 +299,7 @@ class Alarm:
             "severe_thunderstorm_warning": {**base, "event": "Severe Thunderstorm Warning", "level": STATUS_WARNING,
                                             "headline": "Test severe thunderstorm warning"},
             "flash_flood_warning": {**base, "event": "Flash Flood Warning", "level": STATUS_WARNING, "headline": "Test flash flood warning"},
+            "winter_warning": {**base, "event": "Blizzard Warning", "level": STATUS_WARNING, "headline": "Test blizzard warning"},
             "evacuation": {**base, "event": "Evacuation Immediate", "level": STATUS_WARNING, "headline": "Test evacuation order"},
         }[kind]
         await self.async_announce(a, test=True)
@@ -307,12 +326,14 @@ class Alarm:
     def _speaker_ready(self) -> bool:
         if self._alexas():
             return True
+        if not self.channels["speakers"]:
+            return False
         states = [self.hass.states.get(s) for s in (self.opts[CONF_SPEAKERS] or [])]
         return any(st and st.state != STATE_UNAVAILABLE for st in states)
 
     async def _speakers(self, message: str, sound: str | None) -> None:
         speakers = [s for s in (self.opts[CONF_SPEAKERS] or []) if self.hass.states.get(s)]
-        if not speakers:
+        if not speakers or not self.channels["speakers"]:
             return
         self._last_sound = dt_util.utcnow()
         vol = float(self.opts[CONF_VOLUME])
@@ -328,7 +349,9 @@ class Alarm:
                                  {"entity_id": speakers, "media_content_id": url, "media_content_type": "music"})
                 await asyncio.sleep(SOUND_SECONDS.get(sound, 3) + 0.5)
         tts = self._tts_entity()
-        if tts:
+        if not self.channels["speakers"]:
+            pass   # turned off while the siren was playing
+        elif tts:
             await self._call("tts", "speak", {"entity_id": tts, "media_player_entity_id": speakers, "message": message, "cache": True})
         else:
             _LOGGER.warning("Stormkeep: no text-to-speech service found, so the warning was not spoken")
@@ -336,6 +359,8 @@ class Alarm:
 
     def _alexas(self) -> list[str]:
         """The chosen Alexa devices that can be used right now."""
+        if not self.channels["alexa"]:
+            return []
         services = self.hass.services.async_services().get("notify", {})
         out = []
         for a in self.opts[CONF_ALEXA] or []:
@@ -391,6 +416,8 @@ class Alarm:
 
     # ------------------------------------------------------------ phones
     def _phones(self) -> list[str]:
+        if not self.channels["phones"]:
+            return []
         have = self.hass.services.async_services().get("notify", {})
         return [p for p in (self.opts[CONF_PHONES] or []) if p in have]
 
@@ -416,7 +443,7 @@ class Alarm:
     async def _lights_alarm(self, a: dict, test: bool = False) -> None:
         """Flash the lights in this alert's color. A real tornado warning then keeps them lit until silenced or over."""
         kind = light_kind(a)
-        if kind not in (self.opts[CONF_LIGHT_ALERTS] or []):
+        if not self.channels["lights"] or kind not in (self.opts[CONF_LIGHT_ALERTS] or []):
             return
         hold = kind == "tornado" and not test
         if self._lights_hold and not hold:
