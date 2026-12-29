@@ -10,7 +10,7 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.11%2B-41BDF5.svg?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
-[![Version](https://img.shields.io/badge/version-1.0.1-6E56CF.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.0.2-6E56CF.svg)](CHANGELOG.md)
 [![Languages](https://img.shields.io/badge/languages-Python%20%7C%20JavaScript-2EA043.svg)](#)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -130,7 +130,7 @@ Your home is already set from Home Assistant.
 
 - **Straight from the source:** warnings from the **National Weather Service**, radar and rotation from **Iowa State University**. Checked every minute. No accounts, keys or paid services.
 - **No repeats:** each warning sounds once, even if Home Assistant restarts. Updates to the same warning don't set it off again. A worse warning always sounds.
-- **Repeat until heard:** a tornado warning for home repeats every few minutes (you choose) until someone presses **Silence**.
+- **Repeat until heard:** a tornado warning for home repeats every few minutes (you choose, at most 6 times) until someone presses **Silence**, even if Home Assistant restarts or you save the settings in between.
 - **Critical phone alerts:** on iPhone they sound through silent and Do Not Disturb; on Android they use the alarm volume.
 - **Lights put back:** each light's color and brightness is saved before it flashes, and restored afterwards, even after a restart.
 - **Volume put back:** speakers are turned up for the alarm, then returned to their earlier volume.

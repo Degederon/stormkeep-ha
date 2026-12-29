@@ -7,6 +7,7 @@ import logging
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
+from homeassistant.const import STATE_UNAVAILABLE
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.network import NoURLAvailableError, get_url
 from homeassistant.helpers.storage import Store
@@ -53,9 +54,9 @@ class Alarm:
         self.rotation: dict[str, Any] = {}       # last rotation heads-up
         self.home_active: dict[str, dict] = {}   # warnings covering home right now
         self.armed = True
-        self.silenced: set[str] = set()
-        self._repeats: dict[str, int] = {}
-        self._last_sound: datetime | None = None
+        self.silenced: set[str] = set()          # warnings someone pressed Silence on, kept across restarts
+        self._repeats: dict[str, int] = {}       # how often each alarm has repeated, kept across restarts
+        self._last_sound: datetime | None = None  # kept across restarts, so the repeat carries on
         self._flash_task: asyncio.Task | None = None
         self.saved_lights: dict[str, dict] = {}   # how each light was before the alarm, kept across restarts
         self._volumes: dict[str, float] = {}
@@ -75,15 +76,27 @@ class Alarm:
         self.home_active = data.get("home_active", {})
         self.armed = data.get("armed", True)
         self.saved_lights = data.get("saved_lights", {})
+        # only for warnings that were still active at the last check; older ones are dropped here
+        self.silenced = {k for k in data.get("silenced", []) if k in self.home_active}
+        self._repeats = {k: n for k, n in data.get("repeats", {}).items() if k in self.home_active}
+        self._last_sound = dt_util.parse_datetime(data.get("last_sound") or "")
+
+    def _data(self) -> dict[str, Any]:
+        return {
+            "announced": self.announced,
+            "rotation": self.rotation,
+            "home_active": self.home_active,
+            "armed": self.armed,
+            "saved_lights": self.saved_lights,
+            "silenced": sorted(self.silenced),
+            "repeats": self._repeats,
+            "last_sound": self._last_sound.isoformat() if self._last_sound else None,
+        }
 
     def _save(self) -> None:
         cut = (dt_util.utcnow() - timedelta(days=2)).isoformat()
         self.announced = {k: v for k, v in self.announced.items() if v >= cut}
-        self._store.async_delay_save(
-            lambda: {"announced": self.announced, "rotation": self.rotation, "home_active": self.home_active, "armed": self.armed,
-                     "saved_lights": self.saved_lights},
-            2,
-        )
+        self._store.async_delay_save(self._data, 2)
 
     def add_listener(self, cb) -> None:
         self._listeners.append(cb)
@@ -136,6 +149,8 @@ class Alarm:
             if a["level"] in TORNADO and a["at_home"] and a["key"] not in self.silenced:
                 n = self._repeats.get(a["key"], 0)
                 if n < MAX_REPEATS and self._last_sound and now - self._last_sound >= timedelta(minutes=every):
+                    if not self._speaker_ready():
+                        return   # speakers still starting up after a restart: try again at the next check
                     self._repeats[a["key"]] = n + 1
                     await self._speakers(say_alert(a, dt_util.get_default_time_zone()), self.opts[CONF_SOUND])
                 return
@@ -216,6 +231,7 @@ class Alarm:
             await self._call("media_player", "media_stop", {"entity_id": speakers})
         await self._restore_lights()
         self._restore_volumes()
+        self._save()
         self._changed()
 
     async def async_test(self, kind: str) -> None:
@@ -268,6 +284,10 @@ class Alarm:
             return ent
         states = self.hass.states.async_all("tts")
         return states[0].entity_id if states else None
+
+    def _speaker_ready(self) -> bool:
+        states = [self.hass.states.get(s) for s in (self.opts[CONF_SPEAKERS] or [])]
+        return any(st and st.state != STATE_UNAVAILABLE for st in states)
 
     async def _speakers(self, message: str, sound: str | None) -> None:
         speakers = [s for s in (self.opts[CONF_SPEAKERS] or []) if self.hass.states.get(s)]
@@ -338,8 +358,7 @@ class Alarm:
                         keep[k] = list(a[k]) if isinstance(a[k], (list, tuple)) else a[k]
                 self.saved_lights[l] = keep
             # written straight away, so a restart during the warning can still put the lights back
-            await self._store.async_save({"announced": self.announced, "rotation": self.rotation, "home_active": self.home_active,
-                                          "armed": self.armed, "saved_lights": self.saved_lights})
+            await self._store.async_save(self._data())
         if self._flash_task and not self._flash_task.done():
             self._flash_task.cancel()
         self._flash_task = self.hass.async_create_background_task(self._flash(lights), "stormkeep_flash")
@@ -393,6 +412,8 @@ class Alarm:
             return False
 
     async def async_stop(self) -> None:
+        # saving the settings reloads Stormkeep: write now, so the reloaded alarm knows about a Silence pressed a moment ago
+        await self._store.async_save(self._data())
         if self._flash_task and not self._flash_task.done():
             self._flash_task.cancel()
         if self._restore_vol:

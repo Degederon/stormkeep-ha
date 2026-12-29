@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 (December 2026)
+- **The tornado alarm keeps repeating after a restart.** Before, if Home Assistant restarted or you saved Stormkeep's settings during a tornado warning, the alarm stopped repeating. Thanks to Frenck for finding it.
+- **Silence is remembered.** A warning you silenced stays silent after a restart or a settings save. A new or worse warning still sounds.
+- **The limit of 6 repeats** now counts across restarts.
+- **After a restart, the repeat waits for your speakers** to be ready instead of being used up while they start.
+
 ## 1.0.1 (December 2026)
 - **Map card stays centered on your home.** The dashboard often sizes the card after the map is drawn, which left home off in a corner. Home now stays in the middle until you move the map yourself.
 - **New ⌂ button** on the map takes you back to home.
