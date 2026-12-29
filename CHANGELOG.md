@@ -1,17 +1,14 @@
 # Changelog
 
-## 1.1.0-beta.2 (December 2026)
+## 1.1.0 (December 2026)
+- **Alexa speaks the alerts.** Pick your Echo devices in Stormkeep's settings and Alexa chimes, then reads each warning aloud. Works with Home Assistant's Alexa Devices integration and with Alexa Media Player.
+- **Lights by alert type.** Choose which alerts flash your lights, each in its own color: tornado, severe storm, flood, hurricane, winter weather, emergency orders and watches. You can change every color. Until you choose more, only tornado warnings flash the lights, as before.
+- **Lights go back sooner.** When a tornado warning ends but another warning is still active, the lights now go back to how they were instead of staying red.
 - **A test button for each kind of alert** on the Stormkeep page: tornado, severe storm, flood, hurricane, winter storm, evacuation, tornado watch and all clear.
 - **Separate switches** for speaker, Alexa, phone and light alerts, so you can turn one off and keep the rest.
 - **Alarm volume slider** on the Stormkeep page.
 - **Current alert** and **Current alert ends** sensors: the name of the worst active alert and when it ends.
 - **The all clear test** no longer changes the lights or Silence while a real warning is active.
-
-## 1.1.0-beta.1 (December 2026)
-- **Alexa speaks the alerts.** Pick your Echo devices in Stormkeep's settings and Alexa chimes, then reads each warning aloud. Works with Home Assistant's Alexa Devices integration and with Alexa Media Player.
-- **Lights by alert type.** Choose which alerts flash your lights, each in its own color: tornado, severe storm, flood, hurricane, winter weather, emergency orders and watches. You can change every color. Until you choose more, only tornado warnings flash the lights, as before.
-- **Lights go back sooner.** When a tornado warning ends but another warning is still active, the lights now go back to how they were instead of staying red.
-- **New test** for a severe thunderstorm warning.
 
 ## 1.0.2 (December 2026)
 - **The tornado alarm keeps repeating after a restart.** Before, if Home Assistant restarted or you saved Stormkeep's settings during a tornado warning, the alarm stopped repeating. Thanks to Frenck for finding it.

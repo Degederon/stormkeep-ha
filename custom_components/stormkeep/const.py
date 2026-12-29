@@ -1,7 +1,7 @@
 """Constants for Stormkeep."""
 
 DOMAIN = "stormkeep"
-VERSION = "1.1.0-beta.2"
+VERSION = "1.1.0"
 NAME = "Stormkeep"
 
 # frontend
